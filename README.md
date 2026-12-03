@@ -34,6 +34,18 @@ Instead of opening multiple websites and searching one paper at a time, you can 
 
 ✅ Verify citations using multiple scholarly databases
 
+✅ See which details match, with a one-glance integrity overview
+
+✅ Try a built-in example
+
+✅ Flag retracted works that the databases mark
+
+✅ See publication year and publisher charts
+
+✅ Download a report card image
+
+✅ Light and dark themes
+
 ✅ Detect potentially hallucinated references
 
 ✅ Support DOI and paper URL lookups
@@ -58,17 +70,17 @@ Each reference is searched against CrossRef, Semantic Scholar, and OpenAlex.
 
 ### Compare metadata
 
-RefCheck compares title, authors, publication year, DOI information, and keywords.
+RefCheck compares the title, first author, publication year and DOI with the closest database record, and shows the comparison field by field.
 
 ### Generate a report
 
-Each reference is marked as Verified, Not Found, or Uncertain.
+Each reference is marked as Verified, Needs review, Not found, or Couldn't check (the databases did not answer). A verdict is a lead to check, not proof.
 
 ## Privacy
 
 Privacy was a priority from the beginning.
 
-Your files are never uploaded to a server.
+Your files are never uploaded to a server. Reference text is sent to CrossRef, Semantic Scholar and OpenAlex so it can be searched.
 
 PDF processing happens entirely inside your browser.
 
@@ -116,16 +128,6 @@ Academic institutions
 
 Anyone who wants to verify citations quickly
 
-## Running locally
-
-Clone the repository.
-
-```bash
-git clone https://github.com/VaskarChakma/refcheck.git
-
-```
-
-Open index.html in your browser.
 
 No installation is required.
 
