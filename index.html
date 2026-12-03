@@ -1495,7 +1495,8 @@ function searchLinks(meta) {
   const q = encodeURIComponent((meta.title || meta.searchText || '').substring(0, 220));
   return {
     google: `https://www.google.com/search?q=${q}`,
-    scholar: `https://scholar.google.com/scholar?q=${q}`
+    scholar: `https://scholar.google.com/scholar?q=${q}`,
+    researchgate: `https://www.researchgate.net/search/publication?q=${q}`
   };
 }
 
@@ -1621,7 +1622,7 @@ function renderCard(ref, result, i) {
         ${result.doi ? `<span class="ref-doi">${link('https://doi.org/' + result.doi, 'DOI: ' + esc(result.doi))}</span>` : ''}
         ${result.publisher ? `<span class="ref-pub-badge">${esc(result.publisher)}</span>` : ''}
         ${link(result.url, 'Open record')}
-        ${st !== 'verified' ? link(result.searchLinks?.scholar, 'Google Scholar') + link(result.searchLinks?.google, 'Google Search') : ''}
+        ${st !== 'verified' ? link(result.searchLinks?.scholar, 'Google Scholar') + link(result.searchLinks?.google, 'Google Search') + link(result.searchLinks?.researchgate, 'ResearchGate') : ''}
       </div>
     </div>`;
   }
