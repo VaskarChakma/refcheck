@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RefCheck - Citation Integrity Verifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ash:        #F2F1EF;
+  --ash-mid:    #E8E6E2;
+  --ash-dark:   #D8D5CF;
+  --white:      #FFFFFF;
+  --surface:    #FFFFFF;
+  --teal-fill:  #1B6B61;
+  color-scheme: light;
+  --ink:        #1A1814;
+  --ink-mid:    #3D3A34;
+  --ink-light:  #706C63;
+  --teal:       #1B6B61;
+  --teal-light: #E8F3F1;
+  --teal-mid:   #2D8A7E;
+  --amber:      #A0620A;
+  --amber-bg:   #FDF4E3;
+  --amber-border: #E8C97A;
+  --red:        #8B2020;
+  --red-bg:     #FDF0F0;
+  --red-border: #E8AAAA;
+  --green:      #1A5C35;
+  --green-bg:   #EEF7F2;
+  --green-border:#9ECFB5;
+  --gray-text:  #8A8680;
+  --border:     #E0DDD7;
+  --border-dark:#C8C4BC;
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.07);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--ash);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Sitka Banner stack for display text */
+.display {
+  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Palatino, 'Georgia', serif;
+}
+
+/* NAV */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.logo {
+  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.logo em { color: var(--teal); font-style: normal; }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.nav-tagline {
+  font-size: 0.75rem;
+  color: var(--ink-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.nav-apis {
+  display: flex;
+  gap: 0.4rem;
+}
+.api-pill {
+  font-size: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--teal-light);
+  color: var(--teal);
+  border: 1px solid var(--green-border);
+  letter-spacing: 0.02em;
+}
+
+/* HERO */
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  padding: 2.75rem 2rem 2.25rem;
+}
+.hero-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.hero h1 {
+  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  margin-bottom: 1.25rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero h1 em {
+  color: var(--teal);
+  font-style: italic;
+}
+.hero p {
+  font-size: 1.05rem;
+  color: var(--ink-light);
+  max-width: 560px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.75;
+}
+
+/* EXAMPLE BUTTON */
+.btn-example {
+  background: var(--teal-fill); color: var(--white); border: none; border-radius: 30px;
+  padding: 0.7rem 1.6rem; font: 600 0.9rem 'Inter', sans-serif; cursor: pointer;
+}
+.btn-example:hover { background: var(--teal-mid); }
+.btn-example:disabled { background: var(--border-dark); cursor: not-allowed; }
+.example-hint { font-size: 0.75rem; color: var(--ink-light); margin-top: 0.6rem; }
+
+/* MAIN LAYOUT */
+.main-wrap {
+  max-width: 860px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+}
+
+/* TABS */
+.tab-row {
+  display: flex;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  border-bottom: none;
+}
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  border-right: 1px solid var(--border);
+  padding: 0.9rem 1rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-light);
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.tab-btn:last-child { border-right: none; }
+.tab-btn.active {
+  background: var(--teal-fill);
+  color: var(--white);
+}
+.tab-btn:hover:not(.active) {
+  background: var(--ash);
+  color: var(--ink);
+}
+
+/* INPUT PANEL */
+.input-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* UPLOAD ZONE */
+.upload-zone {
+  border: 2px dashed var(--ash-dark);
+  border-radius: 10px;
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  background: var(--ash);
+}
+.upload-zone:hover, .upload-zone.dragging {
+  border-color: var(--teal-mid);
+  background: var(--teal-light);
+}
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.upload-icon { font-size: 2.2rem; display: block; margin-bottom: 0.75rem; }
+.upload-zone h3 {
+  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+.upload-zone p { font-size: 0.85rem; color: var(--ink-light); }
+.file-chip {
+  display: none;
+  margin-top: 0.9rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--teal);
+  background: var(--teal-light);
+  border: 1px solid var(--green-border);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* TEXTAREA */
+textarea {
+  width: 100%;
+  min-height: 200px;
+  background: var(--ash);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.75;
+  padding: 1.1rem;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.18s;
+}
+textarea:focus { border-color: var(--teal-mid); background: var(--surface); }
+textarea::placeholder { color: var(--ink-light); opacity: 0.55; }
+.field-hint {
+  font-size: 0.75rem;
+  color: var(--ink-light);
+  margin-top: 0.5rem;
+  line-height: 1.55;
+}
+
+/* VERIFY BUTTON */
+.btn-verify {
+  width: 100%;
+  margin-top: 1.1rem;
+  padding: 0.85rem 2rem;
+  background: var(--teal-fill);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: background 0.18s, transform 0.1s;
+}
+.btn-verify:hover { background: var(--teal-mid); }
+.btn-verify:active { transform: scale(0.99); }
+.btn-verify:disabled { background: var(--border-dark); color: var(--gray-text); cursor: not-allowed; }
+
+/* PROGRESS */
+.progress-wrap { display: none; margin-top: 1.5rem; }
+.progress-wrap.visible { display: block; }
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  margin-bottom: 0.4rem;
+}
+.progress-track {
+  height: 3px;
+  background: var(--ash-dark);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--teal-fill);
+  border-radius: 3px;
+  transition: width 0.35s ease;
+  width: 0%;
+}
+.progress-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--teal);
+  margin-top: 0.45rem;
+}
+
+/* OVERVIEW */
+:root { --s-verified: #2E8B57; --s-uncertain: #D39B2A; --s-not-found: #B23A3A; --s-unchecked: #7A766E; --s-checking: #D8D5CF; }
+.overview { display: none; gap: 1.75rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin: 2rem 0 1.25rem; box-shadow: var(--shadow-sm); }
+.overview.visible { display: flex; }
+.overview-body { flex: 1; min-width: 0; }
+.ring { width: 136px; height: 136px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+.ring-hole { width: 102px; height: 102px; border-radius: 50%; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-hole span { font: 600 1.9rem/1 'Sitka Banner', 'Cormorant Garamond', Georgia, serif; }
+.ring-hole small { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-light); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.6rem 0 0.8rem; font-size: 0.78rem; color: var(--ink-mid); }
+.leg { display: inline-flex; align-items: center; gap: 0.35rem; }
+.ref-map { display: flex; flex-wrap: wrap; gap: 5px; }
+.sq { width: 24px; height: 24px; border: none; border-radius: 5px; display: inline-grid; place-items: center; font-size: 0.75rem; font-weight: 700; color: #fff; }
+button.sq { cursor: pointer; }
+button.sq:hover { filter: brightness(1.12); }
+.leg .sq { width: 17px; height: 17px; font-size: 0.6rem; }
+.sq-verified { background: var(--s-verified); }
+.sq-uncertain { background: var(--s-uncertain); color: var(--ink); }
+.sq-not-found { background: var(--s-not-found); }
+.sq-unchecked { background: var(--s-unchecked); }
+.sq-checking { background: var(--s-checking); color: var(--ink); animation: shimmer 1.2s infinite; }
+.overview-note { font-size: 0.72rem; color: var(--ink-light); margin-top: 0.7rem; }
+#btnRetry { margin-top: 0.7rem; }
+
+/* RESULTS */
+.results-section { display: none; }
+.results-section.visible { display: block; }
+
+.results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.results-heading {
+  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-light);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.15s;
+}
+.filter-btn.active { background: var(--teal-fill); color: var(--white); border-color: var(--teal); }
+.filter-btn:hover:not(.active) { border-color: var(--teal-mid); color: var(--teal); }
+
+.btn-ghost {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-light);
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.15s;
+}
+.btn-ghost:hover { border-color: var(--teal-mid); color: var(--teal); }
+
+/* REF CARDS */
+.ref-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem 1rem 1.4rem;
+  margin-bottom: 0.6rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.ref-card:hover { box-shadow: var(--shadow-md); }
+.ref-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+}
+.ref-card.verified::before    { background: var(--green); }
+.ref-card.not-found::before   { background: var(--red); }
+.ref-card.uncertain::before   { background: var(--amber); }
+.ref-card.checking::before    { background: var(--border-dark); animation: shimmer 1.2s infinite; }
+@keyframes shimmer { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+.ref-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.ref-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  background: var(--ash);
+  border: 1px solid var(--border);
+  color: var(--ink-light);
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ref-text {
+  flex: 1;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink-mid);
+}
+.status-badge {
+  flex-shrink: 0;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+.b-verified  { background: var(--green-bg);  color: var(--green);  border: 1px solid var(--green-border); }
+.b-not-found { background: var(--red-bg);    color: var(--red);    border: 1px solid var(--red-border); }
+.b-uncertain { background: var(--amber-bg);  color: var(--amber);  border: 1px solid var(--amber-border); }
+.b-checking  { background: var(--ash);       color: var(--gray-text); border: 1px solid var(--border); animation: shimmer 1.2s infinite; }
+
+.ref-detail {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.775rem;
+  color: var(--ink-light);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem 1.25rem;
+}
+.ref-matched {
+  font-style: italic;
+  color: var(--ink-mid);
+  font-size: 0.8rem;
+  width: 100%;
+  margin-bottom: 0.1rem;
+}
+.ref-doi a {
+  color: var(--teal);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+}
+.ref-doi a:hover { text-decoration: underline; }
+.ref-source {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--gray-text);
+}
+.ref-pub-badge {
+  font-size: 0.62rem;
+  padding: 1px 7px;
+  border-radius: 3px;
+  background: var(--ash-mid);
+  color: var(--ink-light);
+  border: 1px solid var(--border);
+  font-weight: 500;
+}
+.ref-warning {
+  color: var(--amber);
+  font-size: 0.75rem;
+  width: 100%;
+}
+
+/* EVIDENCE */
+.ref-card.unchecked::before { background: var(--s-unchecked); }
+.b-unchecked { background: var(--ash-mid); color: var(--ink-mid); border: 1px solid var(--border-dark); }
+.ref-card:focus { outline: 2px solid var(--teal-mid); outline-offset: 2px; }
+.ref-card { scroll-margin-top: 80px; }
+.ref-text { min-width: 0; overflow-wrap: anywhere; }
+.src-row, .ref-links { display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; align-items: center; width: 100%; }
+.ref-links a { color: var(--teal); }
+.src { font-size: 0.68rem; padding: 1px 8px; border-radius: 20px; border: 1px solid var(--border); }
+.src-hit { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.src-error { border-style: dashed; border-color: var(--border-dark); }
+.ev-wrap { width: 100%; }
+.ev-wrap summary { cursor: pointer; color: var(--teal); font-weight: 500; }
+.evidence { width: 100%; border-collapse: collapse; margin-top: 0.5rem; table-layout: fixed; }
+.evidence th, .evidence td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.evidence thead th { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.07em; }
+.evidence th:first-child { width: 17%; color: var(--ink-mid); }
+.evidence th:last-child { width: 21%; }
+.ev-ok .ev-result { color: var(--green); }
+.ev-near { background: var(--amber-bg); }
+.ev-near .ev-result { color: var(--amber); }
+.ev-bad { background: var(--red-bg); }
+.ev-bad .ev-result { color: var(--red); font-weight: 600; }
+
+/* HOW IT WORKS */
+.section-block {
+  margin: 3rem 0;
+}
+.section-label {
+  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.875rem;
+}
+.how-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+.how-step {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+.how-card h4 {
+  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+}
+.how-card p {
+  font-size: 0.775rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+/* NOTICE */
+.notice {
+  background: var(--teal-light);
+  border: 1px solid var(--green-border);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.8rem;
+  color: var(--teal);
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+/* FOOTER */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.775rem;
+  color: var(--ink-light);
+  line-height: 1.8;
+  margin-top: 4rem;
+}
+footer a { color: var(--teal); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  nav { padding: 0 1.25rem; }
+  .nav-apis, .nav-tagline { display: none; }
+  .charts.visible { grid-template-columns: 1fr; }
+  .hero { padding: 3rem 1.25rem 2.5rem; }
+  .hero { padding: 2rem 1.25rem; }
+  .tab-btn { flex-direction: column; padding: 0.7rem 0.4rem; font-size: 0.75rem; }
+  .input-panel { padding: 1rem; }
+  .overview { flex-direction: column; }
+  .overview-body { width: 100%; }
+  .ref-top { flex-wrap: wrap; }
+  .ref-text { flex-basis: calc(100% - 3rem); }
+  .evidence thead { display: none; }
+  .evidence, .evidence tbody, .evidence tr, .evidence th, .evidence td { display: block; width: 100% !important; }
+  .evidence td, .evidence tbody th { border: none; padding: 0.15rem 0.5rem; }
+  .evidence tr { border-bottom: 1px solid var(--border); padding: 0.35rem 0; }
+  .evidence td[data-label]::before { content: attr(data-label) ": "; font-weight: 600; }
+  .main-wrap { padding: 0 1rem; }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1E1D1A; --ash: #141311; --ash-mid: #2A2824; --ash-dark: #3A3732;
+  --ink: #F0EEE9; --ink-mid: #D6D2CA; --ink-light: #A8A398; --gray-text: #918C82;
+  --teal: #6CC9BA; --teal-fill: #1F7A6E; --teal-light: #17302C; --teal-mid: #2D8A7E;
+  --amber: #E8B656; --amber-bg: #322817; --amber-border: #6E5726;
+  --red: #F09595; --red-bg: #341D1D; --red-border: #7A3C3C;
+  --green: #7FD3A2; --green-bg: #172C20; --green-border: #2F5C43;
+  --border: #34312C; --border-dark: #4A463F; --s-checking: #3A3732;
+}
+.theme-btn { background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font: 500 0.75rem 'Inter', sans-serif; cursor: pointer; }
+
+/* PIPELINE, NOTICES, CHARTS */
+.src-pending { animation: shimmer 1.2s infinite; border-style: dashed; }
+.retraction { width: 100%; background: var(--red-bg); color: var(--red); border: 2px solid var(--red-border); border-radius: 8px; padding: 0.6rem 0.8rem; font-weight: 600; margin-top: 0.6rem; }
+.flag { flex-shrink: 0; font-size: 0.63rem; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; background: #8B2020; color: #fff; }
+.alert-line { color: var(--red); font-weight: 600; font-size: 0.85rem; margin-bottom: 0.7rem; }
+.charts { display: none; grid-template-columns: 1fr 1fr; gap: 0.875rem; margin-bottom: 1.25rem; }
+.charts.visible { display: grid; }
+.chart { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.1rem; min-width: 0; }
+.chart h3 { font-size: 0.8rem; margin-bottom: 0.7rem; }
+.chart p { font-size: 0.72rem; color: var(--ink-light); margin-top: 0.5rem; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 42%) 1fr 2rem; gap: 0.5rem; align-items: center; font-size: 0.72rem; margin-bottom: 0.3rem; }
+.bar-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { height: 10px; background: var(--teal-mid); border-radius: 3px; }
+</style>
+<script>
+(function () {
+  let t = null;
+  try { t = localStorage.getItem('refcheck-theme'); } catch {}
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Ref<em>Check</em></div>
+  <div class="nav-right">
+    <span class="nav-tagline">Citation Integrity Verifier</span>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Switch light or dark theme">◐ Theme</button>
+    <div class="nav-apis">
+      <span class="api-pill">CrossRef</span>
+      <span class="api-pill">Semantic Scholar</span>
+      <span class="api-pill">OpenAlex</span>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Free · No account · Open source</div>
+  <h1>Does your citation <em>actually</em> exist?</h1>
+  <p>Check a reference list against CrossRef, Semantic Scholar and OpenAlex, and see exactly which details match.</p>
+  <button class="btn-example" onclick="runExample()">▶ Try an example</button>
+  <div class="example-hint">Seven references: real, altered, invented and retracted</div>
+</div>
+
+<div class="main-wrap">
+
+  <!-- INPUT PANEL -->
+  <div style="margin-top: 2rem;">
+    <div class="tab-row">
+      <button class="tab-btn active" data-tab="pdf" onclick="switchTab('pdf', this)">📄 Upload PDF</button>
+      <button class="tab-btn" data-tab="text" onclick="switchTab('text', this)">📋 Paste References</button>
+      <button class="tab-btn" data-tab="url" onclick="switchTab('url', this)">🔗 DOI or URL</button>
+    </div>
+    <div class="input-panel">
+
+      <!-- PDF -->
+      <div class="tab-panel active" id="tab-pdf">
+        <div class="upload-zone" id="dropZone">
+          <input type="file" accept=".pdf" id="pdfInput" onchange="handleFileSelect(this)">
+          <span class="upload-icon">📂</span>
+          <h3>Drop your PDF here or click to browse</h3>
+          <p>Manuscript, preprint, or published paper from any venue</p>
+          <div class="file-chip" id="fileName"></div>
+        </div>
+        <div class="notice">RefCheck reads PDF text entirely in your browser using PDF.js. Your file is never uploaded; only the extracted reference text is sent to the three databases to be searched.</div>
+        <button class="btn-verify" onclick="startPDFVerification()" id="btnPDF" disabled>Verify References in PDF</button>
+      </div>
+
+      <!-- TEXT -->
+      <div class="tab-panel" id="tab-text">
+        <textarea id="refTextarea" placeholder="Paste your reference list here. Each reference on a new line, or in numbered format such as:
+
+[1] Smith, J. et al. (2023). Deep learning for medical imaging. Nature Medicine, 29, 100 110.
+[2] Doe, A., and Lee, B. (2022). Transformer architectures revisited. ICML 2022.
+[3] Kumar, R. (2021). Sensor fusion in wireless networks. IEEE Transactions, 68(4), 234 240.
+
+All major citation styles are supported: APA, MLA, IEEE, Vancouver, Chicago, and BibTeX."></textarea>
+        <p class="field-hint">Numbered or unnumbered lists are both supported. Wrapped PDF lines are merged when entries begin with [1], [2], [3], and so on.</p>
+        <button class="btn-verify" onclick="startTextVerification()">Verify References</button>
+      </div>
+
+      <!-- URL / DOI -->
+      <div class="tab-panel" id="tab-url">
+        <textarea id="urlInput" rows="5" placeholder="Enter a DOI or paper URL, one per line:
+
+https://doi.org/10.1038/s41591-023-02448-8
+10.1145/3442188.3445922
+https://arxiv.org/abs/2303.08774
+
+RefCheck will retrieve that paper's own reference list via CrossRef and verify every entry." style="min-height: 150px;"></textarea>
+        <p class="field-hint">Supports DOIs, arXiv identifiers, and direct paper URLs from most publishers.</p>
+        <button class="btn-verify" onclick="startURLVerification()">Fetch and Verify</button>
+      </div>
+
+      <!-- PROGRESS -->
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-top">
+          <span id="progressText">Extracting references…</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+        <div class="progress-sub" id="progressStatus">Initializing…</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="overview" id="overview" aria-live="polite">
+    <div class="ring" id="ring"><div class="ring-hole"><span id="ringNum">–</span><small>verified</small></div></div>
+    <div class="overview-body">
+      <div class="results-heading" id="resultsHeading">References</div>
+      <div class="legend" id="legend"></div>
+      <div class="alert-line" id="retractedLine" hidden></div>
+      <div class="ref-map" id="refMap"></div>
+      <div class="overview-note">Select a square to jump to that reference. The percentage leaves out references that couldn't be checked.</div>
+      <button class="btn-ghost" id="btnCard" onclick="downloadCard()">Download report card</button>
+      <button class="btn-ghost" id="btnRetry" onclick="retryUnchecked()" hidden>Retry unchecked</button>
+    </div>
+  </section>
+
+  <div class="charts" id="charts">
+    <div class="chart"><h3>Publication years</h3><div id="yearChart"></div></div>
+    <div class="chart"><h3>Publishers</h3><div id="pubChart"></div></div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-section" id="resultsSection">
+    <div class="results-toolbar">
+      <div class="toolbar-right">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn" data-filter="verified" onclick="setFilter('verified', this)">Verified</button>
+        <button class="filter-btn" data-filter="uncertain" onclick="setFilter('uncertain', this)">Needs review</button>
+        <button class="filter-btn" data-filter="not-found" onclick="setFilter('not-found', this)">Not found</button>
+        <button class="filter-btn" data-filter="unchecked" onclick="setFilter('unchecked', this)">Couldn't check</button>
+        <button class="filter-btn" data-filter="retracted" onclick="setFilter('retracted', this)">Retracted</button>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn-ghost" onclick="exportCSV()">Export CSV</button>
+        <button class="btn-ghost" onclick="exportJSON()">Export JSON</button>
+        <button class="btn-ghost" onclick="copyReport()">Copy Report</button>
+      </div>
+    </div>
+    <div id="refList"></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section-block" id="howSection">
+    <div class="section-label">How it works</div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-step">Step 01</div>
+        <h4>Extract</h4>
+        <p>PDF text is parsed in your browser via PDF.js. The reference section is located automatically and each citation is isolated regardless of formatting style.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-step">Step 02</div>
+        <h4>Query</h4>
+        <p>Each reference is looked up by identifier and title in CrossRef, Semantic Scholar, and OpenAlex. No account is needed.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-step">Step 03</div>
+        <h4>Match</h4>
+        <p>Title, first author, publication year, and DOI are compared with the closest database record, field by field.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-step">Step 04</div>
+        <h4>Report</h4>
+        <p>Results appear as each reference resolves. A verdict is a lead to check, not proof. Export the report as CSV or JSON.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>RefCheck uses <a href="https://api.crossref.org" target="_blank">CrossRef</a>, <a href="https://api.semanticscholar.org" target="_blank">Semantic Scholar</a>, and <a href="https://openalex.org" target="_blank">OpenAlex</a> — three free, open scholarly infrastructure APIs.</p>
+  <p style="margin-top:0.3rem">No files are stored. PDF processing happens in your browser. A record missing from these databases does not prove a reference is fake.</p>
+</footer>
+
+<script>
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let allResults = [];
+let selectedFile = null;
+let currentFilter = 'all';
+
+/* ── PUBLISHER DETECTION ─────────────────────────────── */
+const PUBLISHER_MAP = [
+  { patterns: ['elsevier','sciencedirect','lancet','cell.com'], label: 'Elsevier' },
+  { patterns: ['springer','nature.com','link.springer'], label: 'Springer Nature' },
+  { patterns: ['wiley','onlinelibrary.wiley'], label: 'Wiley' },
+  { patterns: ['tandfonline','taylorfrancis','routledge','informa'], label: 'Taylor and Francis' },
+  { patterns: ['sagepub','journals.sagepub'], label: 'SAGE' },
+  { patterns: ['degruyter','brill.com'], label: 'De Gruyter Brill' },
+  { patterns: ['wolterskluwer','lww.com','ovid.com'], label: 'Wolters Kluwer' },
+  { patterns: ['mdpi.com'], label: 'MDPI' },
+  { patterns: ['frontiersin.org'], label: 'Frontiers' },
+  { patterns: ['plos.org','journals.plos'], label: 'PLOS' },
+  { patterns: ['biomedcentral','bmcbioinformatics','bmcmedicine'], label: 'BioMed Central' },
+  { patterns: ['hindawi.com'], label: 'Hindawi' },
+  { patterns: ['academic.oup','oxfordjournals'], label: 'Oxford University Press' },
+  { patterns: ['cambridge.org'], label: 'Cambridge University Press' },
+  { patterns: ['mitpress','direct.mit.edu'], label: 'MIT Press' },
+  { patterns: ['ieee.org','ieeexplore'], label: 'IEEE' },
+  { patterns: ['acm.org','dl.acm'], label: 'ACM' },
+  { patterns: ['pubs.acs.org'], label: 'ACS' },
+  { patterns: ['apa.org','psycnet.apa'], label: 'APA' },
+  { patterns: ['bmj.com'], label: 'BMJ' },
+  { patterns: ['iopscience','iop.org'], label: 'IOP' },
+  { patterns: ['arxiv.org'], label: 'arXiv' },
+  { patterns: ['pubmed','ncbi.nlm.nih'], label: 'PubMed' },
+];
+
+function detectPublisher(url) {
+  if (!url) return null;
+  const u = url.toLowerCase();
+  for (const p of PUBLISHER_MAP) {
+    if (p.patterns.some(pat => u.includes(pat))) return p.label;
+  }
+  return null;
+}
+
+/* ── TAB SWITCHING ───────────────────────────────────── */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── FILE HANDLING ───────────────────────────────────── */
+function handleFileSelect(input) {
+  if (input.files[0]) {
+    selectedFile = input.files[0];
+    const chip = document.getElementById('fileName');
+    chip.textContent = selectedFile.name;
+    chip.style.display = 'inline-block';
+    document.getElementById('btnPDF').disabled = false;
+  }
+}
+
+const dz = document.getElementById('dropZone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragging'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragging'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('dragging');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type === 'application/pdf') {
+    selectedFile = file;
+    const chip = document.getElementById('fileName');
+    chip.textContent = file.name;
+    chip.style.display = 'inline-block';
+    document.getElementById('btnPDF').disabled = false;
+  }
+});
+
+/* ── PDF EXTRACTION ──────────────────────────────────── */
+async function extractPDFText(file) {
+  const buf = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  let text = '';
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const viewport = page.getViewport({ scale: 1 });
+    const content = await page.getTextContent();
+    text += layoutPDFPageText(content.items, viewport.width) + '\n\n';
+  }
+  return text;
+}
+
+/* ── REFERENCE PARSING ───────────────────────────────── */
+function layoutPDFPageText(items, pageWidth) {
+  const positioned = items
+    .map(it => ({
+      str: (it.str || '').trim(),
+      x: it.transform?.[4] || 0,
+      y: it.transform?.[5] || 0,
+      w: Math.max(it.width || 0, 1),
+      h: Math.max(Math.abs(it.transform?.[3] || 0), 8)
+    }))
+    .filter(it => it.str);
+
+  if (!positioned.length) return '';
+
+  const mid = pageWidth / 2;
+  const left = positioned.filter(it => it.x + it.w / 2 < mid - 12).length;
+  const right = positioned.filter(it => it.x + it.w / 2 > mid + 12).length;
+  const crossing = positioned.filter(it => it.x < mid && it.x + it.w > mid).length;
+  const hasColumns = left > 20 && right > 20 && crossing < positioned.length * 0.08;
+
+  const groups = hasColumns
+    ? [
+        positioned.filter(it => it.x + it.w / 2 < mid),
+        positioned.filter(it => it.x + it.w / 2 >= mid)
+      ]
+    : [positioned];
+
+  return groups
+    .map(group => buildPDFLines(group))
+    .filter(Boolean)
+    .join('\n');
+}
+
+function buildPDFLines(items) {
+  const sorted = [...items].sort((a, b) => Math.abs(b.y - a.y) > 2.5 ? b.y - a.y : a.x - b.x);
+  const lines = [];
+
+  sorted.forEach(item => {
+    let line = lines.find(l => Math.abs(l.y - item.y) <= Math.max(2.5, item.h * 0.35));
+    if (!line) {
+      line = { y: item.y, items: [] };
+      lines.push(line);
+    }
+    line.items.push(item);
+  });
+
+  return lines
+    .sort((a, b) => b.y - a.y)
+    .map(line => line.items
+      .sort((a, b) => a.x - b.x)
+      .map(it => it.str)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim())
+    .filter(Boolean)
+    .join('\n');
+}
+
+function parseReferencesFromText(fullText) {
+  const refs = [];
+  const normalizedText = normalizePDFText(fullText);
+  const section = findReferenceSection(normalizedText);
+  if (!section) return [];
+  const src = section;
+
+  const found = new Set();
+  const pushRef = (raw, index, trustNumbered = false) => {
+    raw = cleanReference(raw);
+    if (trustNumbered) {
+      if (!raw || raw.length < 25 || looksLikeNonReferenceText(raw)) return;
+    } else if (!looksLikeReference(raw)) return;
+    const key = raw.toLowerCase().replace(/\W+/g, '').substring(0, 45);
+    if (!found.has(key)) {
+      found.add(key);
+      refs.push({ raw, index: String(index || refs.length + 1) });
+    }
+  };
+
+  const entries = normalizeNumberedReferenceRun(splitReferenceEntries(src));
+  const trustedNumberedRun = hasNumberedReferences(entries);
+  entries.forEach((entry, i) => pushRef(entry.raw, entry.index || i + 1, trustedNumberedRun && entry.numbered));
+
+  // Numbered [1] or 1.
+  if (refs.length < 3 && !hasNumberedReferences(entries)) {
+    src.split(/\n{2,}/).forEach((block, i) => {
+      pushRef(block.replace(/\n/g, ' '), i + 1);
+    });
+  }
+
+  if (refs.length < 3 && !hasNumberedReferences(entries)) {
+    src.split('\n').forEach((line, i) => {
+      pushRef(line, i + 1);
+    });
+  }
+
+  return refs.slice(0, 250);
+}
+
+function normalizePDFText(text) {
+  return text
+    .replace(/\r/g, '\n')
+    .replace(/-\s*\n\s*/g, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n[ \t]+/g, '\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function normalizeHeadingText(line) {
+  return line
+    .replace(/[^A-Za-z ]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function isReferenceHeading(line) {
+  const compact = line.replace(/[^A-Za-z]/g, '').toLowerCase();
+  const normal = normalizeHeadingText(line);
+  return ['references', 'bibliography', 'workscited', 'literaturecited', 'referencelist'].includes(compact) ||
+    ['references', 'bibliography', 'works cited', 'literature cited', 'reference list'].includes(normal);
+}
+
+function isPostReferenceHeading(line) {
+  const compact = line.replace(/[^A-Za-z]/g, '').toLowerCase();
+  const normal = normalizeHeadingText(line);
+  return /^(appendix|supplementary|acknowledgements?|author contributions?|funding|conflicts? of interest|biograph(?:y|ies)|about the authors?|authors?|index terms)$/.test(normal) ||
+    /^(biography|biographies|authorbiographies|abouttheauthors|authors)$/.test(compact);
+}
+
+function findReferenceSection(text) {
+  const lines = text.split('\n');
+  let start = -1;
+
+  lines.forEach((line, i) => {
+    if (isReferenceHeading(line)) start = i + 1;
+  });
+
+  if (start >= 0) {
+    let end = lines.length;
+    for (let i = start; i < lines.length; i++) {
+      if (isPostReferenceHeading(lines[i])) {
+        end = i;
+        break;
+      }
+    }
+    return lines.slice(start, end).join('\n').trim();
+  }
+
+  const tail = lines.slice(Math.max(0, Math.floor(lines.length * 0.55))).join('\n');
+  const entries = normalizeNumberedReferenceRun(splitReferenceEntries(tail));
+  if (entries.length >= 3) return entries.map(entry => `[${entry.index}] ${entry.raw}`).join('\n');
+  return '';
+}
+
+/* PDFs often extract "Léost" as "L´eost" or "L ´eost". Put the accent back on its letter. */
+const PDF_ACCENTS = { '´': '́', '¨': '̈', 'ˆ': '̂', '˜': '̃', 'ˇ': '̌', '˚': '̊', '¸': '̧', '˘': '̆', '˝': '̋', '˛': '̨', '˙': '̇' };
+function repairAccents(s) {
+  return String(s)
+    .replace(/(\p{Lu}) (?=[´¨ˆ˜ˇ˚¸˘˝˛˙] ?\p{Ll})/gu, '$1')
+    .replace(/([´¨ˆ˜ˇ˚¸˘˝˛˙]) ?(\p{L})/gu, (_, a, c) => (c === 'ı' ? 'i' : c) + PDF_ACCENTS[a])
+    .normalize('NFC');
+}
+
+function cleanReference(raw) {
+  return repairAccents(raw)
+    .replace(/\s+/g, ' ')
+    .replace(/^\s*(?:\[\d{1,3}\]|\(\d{1,3}\)|\d{1,3}\)|\d{1,3}\.(?!\d))\s*/, '')
+    .replace(/^\s*[\u2022*]\s*/, '')
+    .replace(/\s+([,.;:])/g, '$1')
+    .trim();
+}
+
+const PREFIX = "(?:(?:[Vv]an|[Vv]on|[Dd]e[rnl]?|[Dd]ella|[Dd]i|[Dd]a|[Dd]os|[Dd]u|[Ll][ae]|[Ee]l|[Aa]l|[Bb]in|[Tt]e[nr])\\s+|[dl]['’]|['’]t\\s+)*";
+const WORD = "\\p{Lu}[\\p{L}\\p{M}'’ʼʻ-]*";
+const INITIALS = "(?:\\p{Lu}\\p{Ll}?\\.[\\s-]*){1,4}";
+const SURNAME_FIRST = new RegExp(`^${PREFIX}${WORD}(?:\\s+${PREFIX}${WORD}){0,2},\\s+${INITIALS}`, 'u');
+const AUTHOR_LEAD = new RegExp(`^(?:${INITIALS}\\s*${PREFIX}\\p{Lu}|${PREFIX}${WORD}(?:\\s+${WORD}){0,2},|${PREFIX}${WORD}(?:\\s+\\p{Lu}{1,3}\\b\\.?)+|\\p{Lo}+[,，、\\s])`, 'u');
+
+function looksLikeReference(raw) {
+  if (!raw || raw.length < 45) return false;
+  if (looksLikeNonReferenceText(raw)) return false;
+  return looksLikeBibliographyEntry(raw);
+}
+
+function looksLikeNonReferenceText(raw) {
+  return /\b(?:abstract|keywords|introduction|conclusion|appendix|manuscript received|degree in|he was with|she was with|research interests include)\b/i.test(raw.substring(0, 140));
+}
+
+function looksLikeBibliographyEntry(raw) {
+  const text = cleanReference(raw);
+  const hasYear = /\b(18|19|20)\d{2}\b/.test(text);
+  const hasIdentifier = /\b10\.\d{4,}\//i.test(text) || /\barxiv\b/i.test(text) || /\bPMID\b/i.test(text);
+  const hasPages = /\bpp\.?\s*\d+|pages?\s+\d+|\d+\s*[-–]\s*\d+/i.test(text);
+  const hasVolume = /\bvol\.?|volume|no\.?|issue\b/i.test(text);
+  const hasVenue = /\bIEEE|ACM|Springer|Elsevier|Wiley|Nature|Science|MDPI|PLOS|journal|proceedings|conference|transactions|trans\.|commun\.|access|press|proc\./i.test(text);
+  const hasQuotedTitle = /["“][^"”]{8,}["”]/.test(text);
+  const hasAuthorLead = AUTHOR_LEAD.test(text);
+
+  if (hasIdentifier) return true;
+  if (hasQuotedTitle && (hasVenue || hasYear)) return true;
+  if (hasYear && hasAuthorLead && (hasPages || hasVolume || hasVenue)) return true;
+  if (hasYear && hasPages && hasVenue) return true;
+  return false;
+}
+
+function isReferenceStart(line) {
+  const trimmed = line.trim();
+  return matchReferenceNumber(trimmed) ||
+    SURNAME_FIRST.test(trimmed) ||
+    /^[A-Z][A-Za-z\u00C0-\u024F'`-]+\s+(?:and|&)\s+[A-Z][A-Za-z\u00C0-\u024F'`-]+.*\b(18|19|20)\d{2}\b/.test(trimmed);
+}
+
+function matchReferenceNumber(line) {
+  const m = line.match(/^\s*(?:\[(\d{1,3})\]|\((\d{1,3})\)|(\d{1,3})[.)])\s+(.+)$/);
+  return m ? { index: m[1] || m[2] || m[3], rest: m[4] } : null;
+}
+
+function isReferenceContinuation(line) {
+  const trimmed = line.trim();
+  if (!trimmed) return false;
+  if (shouldSkipPDFLine(trimmed) || isLikelyBiographyStart(trimmed)) return false;
+  return trimmed.length > 18 ||
+    /\b10\.\d{4,}\//i.test(trimmed) ||
+    /\b(?:IEEE|ACM|Springer|Elsevier|Wiley|vol\.?|volume|no\.?|issue|pp\.?|pages?|doi|journal|proceedings|conference|transactions|trans\.|commun\.|access|proc\.)\b/i.test(trimmed) ||
+    /^[,.;:)]/.test(trimmed) ||
+    /^(?:Jan\.?|Feb\.?|Mar\.?|Apr\.?|May|Jun\.?|Jul\.?|Aug\.?|Sep\.?|Sept\.?|Oct\.?|Nov\.?|Dec\.?)\s+(18|19|20)\d{2}\.?$/i.test(trimmed) ||
+    /["”],?$/.test(trimmed) ||
+    /^[a-z]/.test(trimmed);
+}
+
+function shouldSkipPDFLine(line) {
+  const trimmed = line.trim();
+  return !trimmed ||
+    /^\d{3,6}$/.test(trimmed) ||
+    /authorized licensed use limited to/i.test(trimmed) ||
+    /^IEEE TRANSACTIONS\b/i.test(trimmed) ||
+    /\bDownloaded on\b.*\bRestrictions apply\b/i.test(trimmed);
+}
+
+function isLikelyBiographyStart(line) {
+  const trimmed = line.trim();
+  return /^[A-Z][A-Za-z\u00C0-\u024F'`-]+(?:\s+[A-Z][A-Za-z\u00C0-\u024F'`-]+){0,4}\s+\((?:Graduate Student |Student |Senior |Life |Fellow |Member,|Member|Senior Member|Fellow)[^)]+\)/.test(trimmed) ||
+    /^[A-Z][A-Za-z\u00C0-\u024F'`-]+(?:\s+[A-Z][A-Za-z\u00C0-\u024F'`-]+){0,4}\s+received\b/i.test(trimmed);
+}
+
+function splitReferenceEntries(text) {
+  const entries = [];
+  let current = null;
+
+  text.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+    if (shouldSkipPDFLine(line)) return;
+    if (current && isLikelyBiographyStart(line)) {
+      entries.push(current);
+      current = null;
+      return;
+    }
+    const numbered = matchReferenceNumber(line);
+    if (isReferenceStart(line)) {
+      if (current) entries.push(current);
+      current = { index: numbered?.index || String(entries.length + 1), raw: numbered?.rest || line, numbered: Boolean(numbered) };
+    } else if (current) {
+      if (isReferenceContinuation(line)) current.raw += ' ' + line;
+    } else if (looksLikeReference(line)) {
+      current = { index: String(entries.length + 1), raw: line };
+    }
+  });
+
+  if (current) entries.push(current);
+  return entries;
+}
+
+function hasNumberedReferences(entries) {
+  return entries.some(entry => entry.numbered && /^\d+$/.test(String(entry.index || '')));
+}
+
+function normalizeNumberedReferenceRun(entries) {
+  const numbered = entries
+    .map(entry => ({ ...entry, n: Number(entry.index) }))
+    .filter(entry => entry.numbered && Number.isInteger(entry.n) && entry.n > 0);
+
+  if (numbered.length < 3) return entries;
+
+  const byIndex = new Map();
+  numbered.forEach(entry => {
+    if (!byIndex.has(entry.n) || String(entry.raw).length > String(byIndex.get(entry.n).raw).length) {
+      byIndex.set(entry.n, entry);
+    }
+  });
+
+  let bestStart = null;
+  let best = [];
+  Array.from(byIndex.keys()).sort((a, b) => a - b).forEach(n => {
+    if (bestStart !== null && n === bestStart + best.length) {
+      best.push(byIndex.get(n));
+      return;
+    }
+    const run = [byIndex.get(n)];
+    if (run.length > best.length) best = run;
+    bestStart = n;
+  });
+
+  Array.from(byIndex.keys()).sort((a, b) => a - b).forEach(n => {
+    const run = [];
+    for (let i = n; byIndex.has(i); i++) run.push(byIndex.get(i));
+    if (run.length > best.length || (run.length === best.length && n === 1)) best = run;
+  });
+
+  return best.length >= 3 ? best.map(({ n, ...entry }) => entry) : entries;
+}
+
+function parseRawLines(text) {
+  const normalizedText = normalizePDFText(text);
+  const entries = splitReferenceEntries(normalizedText)
+    .map((entry, i) => ({
+      raw: cleanReference(entry.raw),
+      index: String(entry.index || i + 1)
+    }))
+    .filter(ref => looksLikeReference(ref.raw));
+
+  if (entries.length) return entries.slice(0, 250);
+
+  return normalizedText.split(/\n{2,}|\n/)
+    .map((line, i) => ({
+      raw: cleanReference(line),
+      index: String(i + 1)
+    }))
+    .filter(ref => looksLikeReference(ref.raw))
+    .slice(0, 250);
+}
+
+/* ── METADATA EXTRACTION ─────────────────────────────── */
+function extractMeta(raw, knownTitle) {
+  raw = cleanReference(raw);
+  const noIds = raw.replace(/(?:https?:\/\/\S+|\b10\.\d{4,}\/\S+|\barXiv[:\s]+\d{4}\.\d{4,5}(?:v\d+)?)/ig, ' ');
+  const paren = noIds.match(/\((?:[A-Z][a-z]+\.?\s+)?((?:18|19|20)\d{2})[a-z]?\)/);
+  const years = noIds.match(/\b(?:19|20)\d{2}\b/g);
+  const year = paren ? paren[1] : years ? years[years.length - 1] : null;
+  const doiM = raw.match(/\b(10\.\d{4,}\/[^\s,;>\]"]+)/i);
+  const doi = doiM ? doiM[1].replace(/[.)]+$/, '') : null;
+  const arxivM = raw.match(/arXiv[:\s]+(\d{4}\.\d{4,5})/i) || raw.match(/arxiv\.org\/abs\/(\d{4}\.\d{4,5})/i);
+  const arxivId = arxivM ? arxivM[1] : null;
+  const pmidM = raw.match(/PMID[:\s]+(\d{6,8})/i);
+  const pmid = pmidM ? pmidM[1] : null;
+
+  // Title heuristics
+  const apa = raw.match(/\((?:19|20)\d{2}[a-z]?\)\.?\s*([^.?!]{10,250}[?!]?)/);
+  let title = '';
+  const quoted = raw.match(/["“]([^"”]{10,180})["”]/);
+  if (knownTitle) { title = knownTitle; }
+  else if (quoted) { title = quoted[1]; }
+  else if (apa) { title = apa[1]; }
+  else {
+    const authorYear = raw.match(/^(?:[^.]{5,160}?\(\d{4}\)\.?\s+|[^.]{5,160}?,\s*(?:19|20)\d{2}\.?\s+)([^.]{15,180})[.,”"]/);
+    const ieee = raw.match(/^[^,]{1,120},\s+([^,]{15,180}),\s+(?:IEEE|ACM|Proc\.|Proceedings|Journal|Trans\.|IEEE Trans\.)/i);
+    const afterDot = raw.replace(/^(?:[A-Z]\.-?[A-Z]\.\s*)?[^.]{0,120}\.\s+/, '');
+    const chunk = afterDot.match(/^([^.]{15,140})\./);
+    title = authorYear?.[1]?.trim() || ieee?.[1]?.trim() || (chunk ? chunk[1].trim() : afterDot.substring(0, 130).trim());
+  }
+  title = title.replace(/\s+/g, ' ').replace(/^[“"']+|[,”"'.]+$/g, '').trim();
+
+  const authorM = raw.match(/^(\p{Lu}[\p{L}\p{M}'’-]+(?:,?\s+\p{Lu}\.?)+)/u);
+  const firstAuthor = authorM ? authorM[1].split(',')[0].trim() : '';
+
+  const searchText = raw
+    .replace(/\bdoi\s*:?\s*10\.\d{4,}\/\S+/ig, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // "bare" = only an identifier or link was given, so there is nothing to compare against
+  const bare = Boolean(doi || arxivId || pmid) && !knownTitle &&
+    norm(noIds.replace(/\b(?:doi|pmid|arxiv)\b:?\s*\d*/ig, ' ')).split(' ').filter(w => w.length > 1).length < 4;
+  if (bare) title = '';
+  const authorText = Boolean(firstAuthor) || /^['’]?\p{L}/u.test(raw);
+
+  return { raw, title, year, doi, arxivId, pmid, firstAuthor, authorText, searchText, bare };
+}
+
+/* ── API CALLS ───────────────────────────────────────── */
+const CONTACT_EMAIL = 'refcheck@opentool.io';   // replace with your own address
+const SOURCES = ['CrossRef', 'Semantic Scholar', 'OpenAlex'];
+const MIN_GAP = { 'CrossRef': 350, 'Semantic Scholar': 1100, 'OpenAlex': 150 };
+const nextSlot = {};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* Returns { ok:true, data } (data null = no such record) or { ok:false } (could not ask). */
+async function apiGet(source, url) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const now = Date.now();
+    const at = Math.max(now, nextSlot[source] || 0);
+    nextSlot[source] = at + MIN_GAP[source];
+    if (at > now) await sleep(at - now);
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(9000) });
+      if (r.ok) return { ok: true, data: await r.json() };
+      if (r.status === 404) return { ok: true, data: null };
+      if (r.status !== 429 && r.status < 500) return { ok: false };
+    } catch {}
+    if (attempt === 0) await sleep(1500);
+  }
+  return { ok: false };
+}
+
+const bareDoi = d => d ? String(d).replace(/^https?:\/\/(dx\.)?doi\.org\//i, '') : '';
+
+function crossRefNotice(w) {
+  const types = (w['updated-by'] || []).map(u => String(u.type || '').toLowerCase().replace(/-/g, '_'));
+  if (types.some(t => /retraction|withdrawal|removal/.test(t)) || /^\s*(retracted|withdrawn)\b/i.test(w.title?.[0] || '')) return 'retracted';
+  return types.includes('expression_of_concern') ? 'concern' : null;
+}
+const unflag = t => String(t || '').replace(/^\s*(retracted(\s+article)?|withdrawn)\s*:\s*/i, '');
+
+function fromCrossRef(w) {
+  return { source: 'CrossRef', notice: crossRefNotice(w), title: [unflag(w.title?.[0]), w.subtitle?.[0]].filter(Boolean).join(': '), mainTitle: unflag(w.title?.[0]),
+    authors: (w.author || []).map(a => a.family || a.name).filter(Boolean),
+    year: (w.published || w.issued)?.['date-parts']?.[0]?.[0], doi: w.DOI, url: w.URL, publisher: w.publisher };
+}
+function fromS2(p) {
+  return { source: 'Semantic Scholar', title: unflag(p.title), fullNames: true, authors: (p.authors || []).map(a => a.name).filter(Boolean),
+    year: p.year, doi: p.externalIds?.DOI, url: p.url };
+}
+function fromOpenAlex(w) {
+  return { source: 'OpenAlex', notice: w.is_retracted || /^\s*retracted\b/i.test(w.title || '') ? 'retracted' : null, title: unflag(w.title), fullNames: true, authors: (w.authorships || []).map(a => a.author?.display_name).filter(Boolean),
+    year: w.publication_year, doi: bareDoi(w.doi), url: w.primary_location?.landing_page_url || w.id };
+}
+
+/* Each source: look up the identifier first, then fall back to a title search. */
+async function querySource(source, meta) {
+  const q = encodeURIComponent((meta.title || meta.searchText || '').substring(0, 180));
+  const S2 = 'https://api.semanticscholar.org/graph/v1/paper/';
+  const F = 'fields=title,year,authors,externalIds,url';
+  let idUrl = null, searchUrl, one, many;
+  if (source === 'CrossRef') {
+    if (meta.doi) idUrl = `https://api.crossref.org/works/${encodeURIComponent(meta.doi)}?mailto=${CONTACT_EMAIL}`;
+    searchUrl = `https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(meta.searchText.substring(0, 300))}&rows=5&mailto=${CONTACT_EMAIL}`;
+    one = d => d.message && fromCrossRef(d.message);
+    many = d => (d.message?.items || []).map(fromCrossRef);
+  } else if (source === 'Semantic Scholar') {
+    const id = meta.doi ? 'DOI:' + encodeURIComponent(meta.doi) : meta.arxivId ? 'ARXIV:' + meta.arxivId : meta.pmid ? 'PMID:' + meta.pmid : null;
+    if (id) idUrl = `${S2}${id}?${F}`;
+    searchUrl = `${S2}search?query=${q}&${F}&limit=5`;
+    one = d => d.title && fromS2(d);
+    many = d => (d.data || []).map(fromS2);
+  } else {
+    const doi = meta.doi || (meta.arxivId ? '10.48550/arXiv.' + meta.arxivId : null);
+    if (doi) idUrl = `https://api.openalex.org/works/https://doi.org/${encodeURIComponent(doi)}?mailto=${CONTACT_EMAIL}`;
+    else if (meta.pmid) idUrl = `https://api.openalex.org/works/pmid:${meta.pmid}?mailto=${CONTACT_EMAIL}`;
+    searchUrl = `https://api.openalex.org/works?search=${q}&per-page=5&mailto=${CONTACT_EMAIL}`;
+    one = d => d.id && fromOpenAlex(d);
+    many = d => (d.results || []).map(fromOpenAlex);
+  }
+
+  const out = { source, ok: true, byId: null, found: [], idChecked: false };
+  if (idUrl) {
+    const r = await apiGet(source, idUrl);
+    if (!r.ok) out.ok = false;
+    else {
+      out.idChecked = true;
+      out.byId = (r.data && one(r.data)) || null;
+      if (out.byId && (meta.bare || compare(meta, out.byId).title >= 0.85)) return out;
+    }
+  }
+  if (!meta.bare) {
+    const r = await apiGet(source, searchUrl);
+    if (!r.ok) out.ok = false;
+    else { out.ok = true; out.found = r.data ? many(r.data) : []; }
+  }
+  return out;
+}
+
+/* ── COMPARISON ──────────────────────────────────────── */
+/* Letters that have no separate accent to strip. */
+const PLAIN_LETTERS = { 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ð': 'd', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'þ': 'th', 'ı': 'i', 'ħ': 'h' };
+function fold(s) {
+  return String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[øłđðßæœþıħ]/g, c => PLAIN_LETTERS[c]);
+}
+/* Also try the spelled-out form: Müller = Mueller, Jørgensen = Joergensen. */
+function spellOut(s) {
+  const out = { 'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ø': 'oe', 'å': 'aa' };
+  return String(s || '').normalize('NFC').toLowerCase().replace(/[äöüøå]/g, c => out[c]);
+}
+
+function norm(s) {
+  return fold(String(s || '').replace(/<[^>]+>/g, ' ')).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+function simScore(a, b) {
+  const A = new Set(norm(a).split(' ').filter(Boolean)), B = new Set(norm(b).split(' ').filter(Boolean));
+  if (!A.size || !B.size) return 0;
+  let n = 0;
+  for (const w of A) if (B.has(w)) n++;
+  return 2 * n / (A.size + B.size);
+}
+
+/* True when the whole record title appears in the reference and ends at a natural boundary,
+   so a longer invented title that merely starts like a real one does not count. */
+function titleQuoted(raw, title) {
+  const words = norm(title).split(' ').filter(Boolean);
+  if (words.length < 2) return false;
+  const text = fold(raw);
+  const re = new RegExp('(^|[.,:;"“”\'?!)\\]]\\s*)' + words.join('[^\\p{L}\\p{N}]+') + '(?=\\s*($|[.,;"“”\'?!(\\[]))', 'u');
+  return re.test(text);
+}
+
+/* ── AUTHOR NAMES ────────────────────────────────────── */
+const PARTICLES = new Set('van von der den de del della di da das dos du la le el al bin ibn ben ten ter zu zur af av y e san st mac'.split(' '));
+const SUFFIXES = new Set(['jr', 'sr', 'ii', 'iii', 'iv', 'phd', 'md']);
+const CJK = /[\p{Script=Han}\p{Script=Hangul}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+const SCRIPTS = [/\p{Script=Latin}/u, CJK, /\p{Script=Cyrillic}/u, /\p{Script=Arabic}/u, /\p{Script=Greek}/u,
+  /\p{Script=Hebrew}/u, /\p{Script=Devanagari}/u, /\p{Script=Bengali}/u, /\p{Script=Thai}/u];
+
+const tokens = s => norm(s).split(' ').filter(t => t && !SUFFIXES.has(t));
+const joined = s => String(s).replace(/(\p{L})[-‐‑'’ʼʻ`](?=\p{L})/gu, '$1');
+
+/* true = the record's first author is in the reference, false = it is not,
+   null = cannot be compared (for example, the two are written in different scripts). */
+function authorMatches(raw, name, isFull) {
+  const script = SCRIPTS.find(re => re.test(name));
+  if (!script) return null;
+  if (!script.test(raw)) return null;
+  if (script === CJK) {
+    const squash = t => String(t).normalize('NFKC').replace(/[^\p{L}]/gu, '');
+    return squash(raw).includes(squash(name));
+  }
+  if (name.includes(',')) {
+    const [before, after] = name.split(',');
+    if (tokens(after).some(t => !SUFFIXES.has(t))) { name = before; isFull = false; }
+  }
+  const parts = tokens(name);
+  if (!parts.length || parts.join('').length < 2) return null;
+
+  const texts = [raw, spellOut(raw), joined(raw), joined(spellOut(raw))].map(t => ` ${norm(t)} `);
+  const names = [name, spellOut(name), joined(name), joined(spellOut(name))];
+  const has = phrase => phrase && texts.some(t => t.includes(` ${phrase} `));
+
+  return names.some(variant => {
+    const p = tokens(variant);
+    if (!p.length) return false;
+    const core = p.filter(t => !PARTICLES.has(t) && t.length > 1);
+    if (has(p.join(' ')) || has(p.join(''))) return true;
+    // organisations are often cited by acronym
+    const words = p.filter(t => !['of', 'the', 'for', 'and', 'on'].includes(t));
+    if (words.length >= 3 && new RegExp(`(^|[^\\p{L}])${words.map(w => w[0]).join('').toUpperCase()}([^\\p{L}]|$)`, 'u').test(raw)) return true;
+    if (!isFull) {
+      // surname only: allow moved particles and one half of a double surname
+      return core.some(t => t.length >= 3 ? has(t) : core.length === 1 && has(t));
+    }
+    if (p.length === 1) return has(p[0]);
+    const last = p[p.length - 1], first = p[0];
+    if (last.length > 1 && has(last)) return true;
+    if (p.every(t => has(t))) return true;
+    // family name written first ("Choi W.", "Kim J. H.")
+    const rest = p.slice(1).map(t => t[0]);
+    if (has(`${first} ${rest.join(' ')}`) || has(`${first} ${rest.join('')}`)) return true;
+    // first half of a double surname ("García, G." for "Gabriel García Márquez")
+    return p.slice(1, -1).some(t => !PARTICLES.has(t) && t.length > 2 && (has(`${t} ${first[0]}`) || has(`${first[0]} ${t}`)));
+  });
+}
+
+function compare(meta, rec) {
+  const titles = [rec.title, rec.mainTitle].filter(Boolean);
+  const title = Math.max(0, ...titles.map(t => titleQuoted(meta.raw, t) ? 1 : simScore(meta.title, t)));
+  let author = null;
+  const first = (rec.authors || []).find(n => norm(n).length > 0);
+  if (first && meta.authorText) author = authorMatches(meta.raw, first, rec.fullNames);
+  let year = null;
+  if (meta.year && rec.year) {
+    const gap = Math.abs(Number(meta.year) - Number(rec.year));
+    year = gap === 0 ? 'match' : gap === 1 ? 'close' : 'mismatch';
+  }
+  const doi = meta.doi && rec.doi ? meta.doi.toLowerCase() === rec.doi.toLowerCase() : null;
+  const rank = title * 10 + (author === true ? 1.5 : 0) + (year === 'match' ? 1 : year === 'close' ? 0.5 : 0) + (doi ? 0.5 : 0);
+  return { title, author, year, doi, rank };
+}
+
+function bestOf(meta, records) {
+  return records.map(rec => ({ rec, cmp: compare(meta, rec) })).sort((a, b) => b.cmp.rank - a.cmp.rank)[0] || null;
+}
+
+function searchLinks(meta) {
+  const q = encodeURIComponent((meta.title || meta.searchText || '').substring(0, 220));
+  return {
+    google: `https://www.google.com/search?q=${q}`,
+    scholar: `https://scholar.google.com/scholar?q=${q}`
+  };
+}
+
+/* ── VERDICT ─────────────────────────────────────────── */
+function decide(meta, replies) {
+  const answered = replies.filter(r => r.ok);
+  const failed = replies.filter(r => !r.ok).map(r => r.source);
+  const sources = replies.map(r => ({ name: r.source, state: !r.ok ? 'error' : (r.byId || r.found.some(f => compare(meta, f).title >= 0.85)) ? 'hit' : 'miss' }));
+  const byId = bestOf(meta, replies.map(r => r.byId).filter(Boolean));
+  const search = bestOf(meta, replies.flatMap(r => r.found));
+  const hasId = Boolean(meta.doi || meta.arxivId || meta.pmid);
+  const idName = meta.doi ? 'DOI' : meta.arxivId ? 'arXiv ID' : 'PMID';
+
+  const out = (status, reason, pick) => ({
+    status, reason, meta, sources, searchLinks: searchLinks(meta),
+    ...(pick ? {
+      matchedTitle: pick.rec.title, matchedAuthors: pick.rec.authors, year: pick.rec.year, doi: pick.rec.doi,
+      source: pick.rec.source, url: pick.rec.url, publisher: detectPublisher(pick.rec.url) || pick.rec.publisher || null,
+      checks: meta.bare ? null : pick.cmp, score: meta.bare ? null : pick.cmp.title
+    } : {})
+  });
+
+  const strong = p => p && p.cmp.title >= 0.85;
+  const clean = p => strong(p) && p.cmp.author !== false && p.cmp.year !== 'mismatch';
+  const differs = p => [p.cmp.author === false && 'first author', p.cmp.year === 'mismatch' && 'year'].filter(Boolean).join(' and ');
+
+  if (meta.bare) {
+    if (byId) return out('verified', `The ${idName} resolves to this record. No title was given to compare.`, byId);
+    if (answered.length >= 2) return out('not-found', `No record exists for this ${idName} in the databases that answered.`);
+    return out('unchecked', `Could not reach ${failed.join(', ')}. Try again in a minute.`);
+  }
+
+  if (byId) {
+    if (clean(byId)) return out('verified', '', byId);
+    if (strong(byId)) return out('uncertain', `The ${idName} and title match, but check the ${differs(byId)}.`, byId);
+    if (clean(search)) return out('uncertain', `This paper exists, but the ${idName} in your reference points to a different record: “${byId.rec.title}”.`, search);
+    return out('uncertain', `The ${idName} belongs to a record with a different title. Check this reference carefully.`, byId);
+  }
+
+  const idMissing = hasId && replies.filter(r => r.idChecked).length >= 2;
+  if (strong(search)) {
+    if (idMissing) return out('uncertain', `A matching title exists, but the ${idName} was not found.`, search);
+    if (clean(search)) return out('verified', '', search);
+    return out('uncertain', `The title matches, but check the ${differs(search)}.`, search);
+  }
+  if (search && search.cmp.title >= 0.55) return out('uncertain', 'Only a partial title match was found. Compare the details below.', search);
+  if (answered.length < 2) return out('unchecked', `Could not reach ${failed.join(', ')}, so this reference was not judged. Try again in a minute.`);
+  const note = failed.length ? ` ${failed.join(', ')} could not be reached.` : '';
+  return out('not-found', `No matching record found in ${answered.map(r => r.source).join(', ')}.${note}`, search && search.cmp.title >= 0.3 ? search : null);
+}
+
+/* ── VERIFY ONE REF ──────────────────────────────────── */
+/* Look for retraction notices on the record that was matched to this reference. */
+async function addNotice(result, replies) {
+  if (!['verified', 'uncertain'].includes(result.status) || !result.matchedTitle) return result;
+  const doi = (result.doi || '').toLowerCase();
+  const same = replies.flatMap(r => [r.byId, ...r.found]).filter(Boolean)
+    .filter(r => doi ? (r.doi || '').toLowerCase() === doi : r.url === result.url);
+  if (doi && !same.some(r => r.source === 'CrossRef')) {
+    const r = await apiGet('CrossRef', `https://api.crossref.org/works/${encodeURIComponent(doi)}?mailto=${CONTACT_EMAIL}`);
+    if (r.ok && r.data?.message) same.push(fromCrossRef(r.data.message));
+  }
+  result.notice = same.some(r => r.notice === 'retracted') ? 'retracted' : same.some(r => r.notice === 'concern') ? 'concern' : null;
+  return result;
+}
+
+async function verifyOne(ref, onSource) {
+  const meta = extractMeta(ref.raw, ref.title);
+  if (!meta.bare && !meta.title) {
+    return { status: 'uncertain', reason: 'Could not extract a title to search for.', meta, searchLinks: searchLinks(meta), sources: [] };
+  }
+  const replies = await Promise.all(SOURCES.map(async s => {
+    const reply = await querySource(s, meta);
+    const hit = reply.byId || reply.found.some(f => compare(meta, f).title >= 0.85);
+    onSource?.(s, !reply.ok ? 'error' : hit ? 'hit' : 'miss');
+    return reply;
+  }));
+  return addNotice(decide(meta, replies), replies);
+}
+
+/* ── RENDER ──────────────────────────────────────────── */
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+const STATES = { hit: 'match', miss: 'no match', error: 'no answer' };
+const NOTICES = { retracted: 'Retracted', concern: 'Expression of concern' };
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+
+const LABELS = { verified: 'Verified', uncertain: 'Needs review', 'not-found': 'Not found', unchecked: "Couldn't check", checking: 'Checking' };
+const ICONS  = { verified: '✓', uncertain: '?', 'not-found': '✗', unchecked: '!', checking: '…' };
+
+function evidenceHTML(r) {
+  const c = r.checks, m = r.meta;
+  if (!c || !r.matchedTitle) return '';
+  const mark = v => v === true || v === 'match' ? ['ok', '✓ Match'] : v === 'close' ? ['near', '≈ 1 year apart']
+    : v === false || v === 'mismatch' ? ['bad', '✗ Differs'] : v === 'near' ? ['near', '≈ Partial'] : ['na', '– Not compared'];
+  const rows = [
+    ['Title', c.title >= 0.85 ? m.title && simScore(m.title, r.matchedTitle) >= 0.85 ? m.title : r.matchedTitle : m.title, r.matchedTitle, mark(c.title >= 0.85 ? true : c.title >= 0.55 ? 'near' : false)],
+    ['First author', c.author === true ? r.matchedAuthors[0] : c.author === false ? 'Name not in your reference' : '', r.matchedAuthors?.[0], mark(c.author)],
+    ['Year', m.year, r.year, mark(c.year)],
+    ['DOI', m.doi, r.doi, mark(c.doi)]
+  ];
+  return `<table class="evidence">
+    <thead><tr><th>Field</th><th>Your reference</th><th>Database record</th><th>Result</th></tr></thead>
+    <tbody>${rows.map(([f, a, b, [k, t]]) => `<tr class="ev-${k}"><th>${f}</th><td data-label="Yours">${esc(a || '—')}</td><td data-label="Record">${esc(b || '—')}</td><td class="ev-result">${t}</td></tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function renderCard(ref, result, i) {
+  const st = result.status;
+  const link = (u, t) => safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
+  let detail = '';
+  if (st === 'checking') {
+    detail = `<div class="ref-detail"><div class="src-row">${SOURCES.map(n => `<span class="src src-pending" data-src="${n}">${n}: waiting</span>`).join('')}</div></div>`;
+  } else {
+    const evidence = evidenceHTML(result);
+    const open = st === 'uncertain' || (st === 'not-found' && evidence);
+    detail = `<div class="ref-detail">
+      ${result.notice ? `<div class="retraction">⚠ ${NOTICES[result.notice]}: the databases flag this record. Read the notice before citing it.</div>` : ''}
+      ${result.reason ? `<div class="ref-warning">${esc(result.reason)}</div>` : ''}
+      ${result.matchedTitle ? `<div class="ref-matched">${st === 'not-found' ? 'Closest record, not a match' : 'Record'}: ${esc(result.matchedTitle)}</div>` : ''}
+      <div class="src-row">${(result.sources || []).map(s => `<span class="src src-${s.state}">${esc(s.name)}: ${STATES[s.state]}</span>`).join('')}</div>
+      ${evidence ? `<details class="ev-wrap"${open ? ' open' : ''}><summary>Compare field by field</summary>${evidence}</details>` : ''}
+      <div class="ref-links">
+        ${result.doi ? `<span class="ref-doi">${link('https://doi.org/' + result.doi, 'DOI: ' + esc(result.doi))}</span>` : ''}
+        ${result.publisher ? `<span class="ref-pub-badge">${esc(result.publisher)}</span>` : ''}
+        ${link(result.url, 'Open record')}
+        ${st !== 'verified' ? link(result.searchLinks?.scholar, 'Google Scholar') + link(result.searchLinks?.google, 'Google Search') : ''}
+      </div>
+    </div>`;
+  }
+  const show = matchesFilter(currentFilter, st, result.notice);
+  return `<div class="ref-card ${st}" id="rcard-${i}" data-status="${st}" data-notice="${result.notice || ''}" tabindex="-1"${show ? '' : ' style="display:none"'}>
+    <div class="ref-top">
+      <span class="ref-num">[${esc(String(ref.index || i + 1))}]</span>
+      <span class="ref-text">${esc(ref.raw.substring(0, 320))}${ref.raw.length > 320 ? '…' : ''}</span>
+      ${result.notice ? `<span class="flag">⚠ ${NOTICES[result.notice]}</span>` : ''}
+      <span class="status-badge b-${st}">${ICONS[st]} ${LABELS[st]}</span>
+    </div>
+    ${detail}
+  </div>`;
+}
+
+/* ── MAIN VERIFICATION FLOW ──────────────────────────── */
+let running = false;
+
+async function runVerification(refs) {
+  if (running) return;
+  if (!refs.length) { document.getElementById('progressWrap').classList.remove('visible'); alert('No references were detected. Please check the input and try again.'); return; }
+  allResults = refs.map(ref => ({ ref, result: { status: 'checking' } }));
+  setFilter('all', document.querySelector('[data-filter="all"]'));
+  document.getElementById('overview').classList.add('visible');
+  document.getElementById('resultsSection').classList.add('visible');
+  document.getElementById('howSection').style.display = 'none';
+  document.getElementById('refList').innerHTML = allResults.map((r, i) => renderCard(r.ref, r.result, i)).join('');
+  await checkItems(allResults.map((_, i) => i));
+}
+
+async function checkItems(indexes) {
+  running = true;
+  setBusy(true);
+  let done = 0;
+  const total = indexes.length;
+  const queue = [...indexes];
+  const redraw = i => { document.getElementById('rcard-' + i).outerHTML = renderCard(allResults[i].ref, allResults[i].result, i); };
+  indexes.forEach(i => { allResults[i].result = { status: 'checking' }; redraw(i); });
+  updateOverview();
+  setProgress(0, total, 'Contacting databases…');
+
+  async function worker() {
+    while (queue.length) {
+      const i = queue.shift();
+      const { ref } = allResults[i];
+      const onSource = (name, state) => {
+        const chip = document.querySelector(`#rcard-${i} [data-src="${name}"]`);
+        if (chip) { chip.className = 'src src-' + state; chip.textContent = `${name}: ${STATES[state]}`; }
+      };
+      try { allResults[i].result = await verifyOne(ref, onSource); }
+      catch (e) { allResults[i].result = { status: 'unchecked', reason: 'Something went wrong while checking: ' + e.message, sources: [] }; }
+      redraw(i);
+      updateOverview();
+      setProgress(++done, total, `Checked ${done} of ${total}`);
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
+  document.getElementById('progressWrap').classList.remove('visible');
+  running = false;
+  setBusy(false);
+  updateOverview();
+}
+
+function setBusy(on) {
+  document.querySelectorAll('.btn-verify, .btn-example').forEach(b => b.disabled = on || (b.id === 'btnPDF' && !selectedFile));
+}
+
+function retryUnchecked() {
+  if (running) return;
+  const idx = allResults.map((r, i) => r.result.status === 'unchecked' ? i : -1).filter(i => i >= 0);
+  if (idx.length) checkItems(idx);
+}
+
+function updateOverview() {
+  const c = { verified: 0, uncertain: 0, 'not-found': 0, unchecked: 0, checking: 0 };
+  allResults.forEach(r => c[r.result.status]++);
+  const total = allResults.length, judged = total - c.unchecked - c.checking;
+  const pct = judged ? Math.floor(c.verified / judged * 100) : 0;
+  let at = 0;
+  const stops = ['verified', 'uncertain', 'not-found', 'unchecked', 'checking'].map(k => {
+    const from = at; at += total ? c[k] / total * 100 : 0;
+    return `var(--s-${k}) ${from}% ${at}%`;
+  });
+  document.getElementById('ring').style.background = `conic-gradient(${stops.join(',')})`;
+  document.getElementById('ringNum').textContent = judged ? pct + '%' : '–';
+  document.getElementById('resultsHeading').textContent = c.checking ? `Checking ${total} references…` : `${c.verified} of ${total} references verified`;
+  document.getElementById('legend').innerHTML = ['verified', 'uncertain', 'not-found', 'unchecked']
+    .map(k => `<span class="leg"><span class="sq sq-${k}">${ICONS[k]}</span>${LABELS[k]} <b>${c[k]}</b></span>`).join('');
+  document.getElementById('refMap').innerHTML = allResults.map(({ ref, result }, i) =>
+    `<button class="sq sq-${result.status}" onclick="jumpTo(${i})" title="[${esc(ref.index || i + 1)}] ${LABELS[result.status]}" aria-label="Reference ${esc(ref.index || i + 1)}: ${LABELS[result.status]}">${ICONS[result.status]}</button>`).join('');
+  document.getElementById('btnRetry').hidden = running || !c.unchecked;
+  document.getElementById('btnCard').disabled = Boolean(c.checking);
+  const retracted = allResults.filter(r => r.result.notice === 'retracted').length;
+  const line = document.getElementById('retractedLine');
+  line.hidden = !retracted;
+  line.textContent = `⚠ ${retracted} retracted ${retracted === 1 ? 'work' : 'works'} in this list`;
+  updateCharts();
+}
+
+function jumpTo(i) {
+  setFilter('all', document.querySelector('[data-filter="all"]'));
+  const card = document.getElementById('rcard-' + i);
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  card.focus({ preventScroll: true });
+}
+
+/* ── CHARTS ──────────────────────────────────────────── */
+function bars(rows) {
+  const max = Math.max(...rows.map(r => r[1]));
+  return rows.map(([label, n]) => `<div class="bar-row"><span title="${esc(label)}">${esc(label)}</span><span><div class="bar" style="width:${n / max * 100}%"></div></span><b>${n}</b></div>`).join('');
+}
+function tally(values) {
+  const m = new Map();
+  values.forEach(v => m.set(v, (m.get(v) || 0) + 1));
+  return [...m];
+}
+function updateCharts() {
+  const matched = allResults.map(r => r.result).filter(r => r.status === 'verified');
+  document.getElementById('charts').classList.toggle('visible', matched.length > 0 && !allResults.some(r => r.result.status === 'checking'));
+  if (!matched.length) return;
+  const years = matched.map(r => Number(r.year)).filter(Boolean);
+  const span = years.length ? Math.max(...years) - Math.min(...years) : 0;
+  const size = span > 40 ? 10 : span > 12 ? 5 : 1;
+  const yearRows = tally(years.map(y => Math.floor(y / size) * size)).sort((a, b) => a[0] - b[0])
+    .map(([y, n]) => [size === 1 ? String(y) : `${y}–${y + size - 1}`, n]);
+  const pubs = tally(matched.map(r => r.publisher || 'Unknown')).sort((a, b) => b[1] - a[1]);
+  const top = pubs.slice(0, 6), rest = pubs.slice(6).reduce((t, p) => t + p[1], 0);
+  if (rest) top.push(['Other', rest]);
+  document.getElementById('yearChart').innerHTML = (yearRows.length ? bars(yearRows) : '') + `<p>Verified references only (${years.length} with a year). Empty periods are not shown.</p>`;
+  document.getElementById('pubChart').innerHTML = bars(top) + '<p>Verified references only, as named by the matched record.</p>';
+}
+
+/* ── REPORT CARD ─────────────────────────────────────── */
+function downloadCard() {
+  const COLORS = { verified: '#2E8B57', uncertain: '#D39B2A', 'not-found': '#B23A3A', unchecked: '#7A766E' };
+  const keys = Object.keys(COLORS), total = allResults.length;
+  const count = k => allResults.filter(r => r.result.status === k).length;
+  const judged = total - count('unchecked');
+  const retracted = allResults.filter(r => r.result.notice === 'retracted').length;
+  const perRow = 25, rows = Math.ceil(total / perRow);
+  const cv = document.createElement('canvas');
+  cv.width = 1200; cv.height = 500 + rows * 38;
+  const g = cv.getContext('2d');
+  const text = (t, x, y, size, color = '#1A1814', weight = 500) => { g.fillStyle = color; g.font = `${weight} ${size}px Inter, system-ui, sans-serif`; g.fillText(t, x, y); };
+  g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, cv.width, cv.height);
+  text('RefCheck report card', 80, 90, 44, '#1B6B61', 600);
+  text(new Date().toISOString().slice(0, 10), 80, 128, 22, '#706C63');
+  let angle = -Math.PI / 2;
+  keys.forEach(k => {
+    const next = angle + count(k) / total * Math.PI * 2;
+    if (count(k)) { g.beginPath(); g.arc(220, 300, 110, angle, next); g.strokeStyle = COLORS[k]; g.lineWidth = 44; g.stroke(); }
+    angle = next;
+  });
+  g.textAlign = 'center';
+  text(judged ? Math.floor(count('verified') / judged * 100) + '%' : '–', 220, 312, 46, '#1A1814', 600);
+  text('verified', 220, 342, 18, '#706C63');
+  g.textAlign = 'left';
+  keys.forEach((k, i) => { g.fillStyle = COLORS[k]; g.fillRect(420, 203 + i * 46, 24, 24); text(`${LABELS[k]}: ${count(k)}`, 462, 224 + i * 46, 26); });
+  text(`${total} references`, 800, 224, 26, '#706C63');
+  if (retracted) text(`⚠ Retracted: ${retracted}`, 800, 270, 26, '#8B2020', 600);
+  allResults.forEach(({ result }, i) => {
+    const x = 80 + (i % perRow) * 42, y = 450 + Math.floor(i / perRow) * 38;
+    g.fillStyle = COLORS[result.status]; g.fillRect(x, y, 32, 30);
+    g.textAlign = 'center'; text(result.notice === 'retracted' ? '⚠' : ICONS[result.status], x + 16, y + 21, 17, '#FFFFFF', 700); g.textAlign = 'left';
+  });
+  text('Automated check against CrossRef, Semantic Scholar and OpenAlex. Verdicts are leads to verify, not proof.', 80, cv.height - 22, 18, '#706C63');
+  cv.toBlob(b => dl(b, 'refcheck-report-card.png', 'image/png'));
+}
+
+function toggleTheme() {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('refcheck-theme', t); } catch {}
+}
+
+/* ── EXAMPLE ─────────────────────────────────────────── */
+const EXAMPLE_REFS = [
+  'LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521, 436-444. doi:10.1038/nature14539',
+  'K. He, X. Zhang, S. Ren, and J. Sun, "Deep residual learning for image recognition," in Proc. IEEE CVPR, 2016, pp. 770-778.',
+  'A. Vaswani et al., "Attention is all you need," in Advances in Neural Information Processing Systems, 2017. arXiv:1706.03762',
+  'Hochreiter, S., & Schmidhuber, J. (2009). Long short-term memory. Neural Computation, 9(8), 1735-1780.',
+  'Example, A. (2024). Quantum teleportation of handover decisions in orbital sensor swarms. Journal of Imaginary Networks, 3, 1-9.',
+  'Sample, B. (2023). Telepathic beam management for underwater satellites. Journal of Imaginary Networks, 2, 10-19. doi:10.1038/nature14539',
+  'Wakefield, A. J. (1998). Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children. The Lancet, 351, 637-641. doi:10.1016/S0140-6736(97)11096-0'
+];
+
+function runExample() {
+  if (running) return;
+  switchTab('text', document.querySelector('[data-tab="text"]'));
+  document.getElementById('refTextarea').value = EXAMPLE_REFS.map((r, i) => `[${i + 1}] ${r}`).join('\n');
+  runVerification(EXAMPLE_REFS.map((raw, i) => ({ raw, index: String(i + 1) })));
+}
+
+function setProgress(done, total, text) {
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progressWrap').classList.add('visible');
+  document.getElementById('progressText').textContent = 'Verifying references…';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressStatus').textContent = text;
+}
+
+/* ── START FUNCTIONS ─────────────────────────────────── */
+async function startPDFVerification() {
+  if (!selectedFile) return;
+  setProgress(0, 1, 'Extracting text from PDF…');
+  try {
+    const text = await extractPDFText(selectedFile);
+    setProgress(0, 1, 'Parsing reference section…');
+    const refs = parseReferencesFromText(text);
+    if (!refs.length) { document.getElementById('progressWrap').classList.remove('visible'); alert('No reference list was detected in this PDF. Try the Paste References tab instead.'); return; }
+    await runVerification(refs);
+  } catch (e) {
+    document.getElementById('progressWrap').classList.remove('visible');
+    alert('Error reading PDF: ' + e.message);
+  }
+}
+
+async function startTextVerification() {
+  const text = document.getElementById('refTextarea').value.trim();
+  if (!text) return;
+  setProgress(0, 1, 'Parsing references…');
+  const refs = parseRawLines(text);
+  await runVerification(refs);
+}
+
+async function startURLVerification() {
+  const raw = document.getElementById('urlInput').value.trim();
+  if (!raw) return;
+  const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+  setProgress(0, lines.length, 'Resolving DOI…');
+  const refs = [];
+
+  for (const line of lines) {
+    let doi = line.match(/\b(10\.\d{4,}\/[^\s]+)/)?.[1]?.replace(/[.)]+$/, '');
+    if (!doi && line.includes('arxiv.org/abs/')) {
+      const id = line.match(/abs\/(\d{4}\.\d{4,5})/)?.[1];
+      if (id) { refs.push({ raw: `arXiv:${id}`, index: String(refs.length + 1) }); continue; }
+    }
+    if (doi) {
+      try {
+        const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
+        if (r.ok) {
+          const d = await r.json();
+          const paperRefs = d.message?.reference || [];
+          if (paperRefs.length) {
+            paperRefs.forEach(pr => {
+              let raw = pr.unstructured || [pr.author, pr.year, pr['article-title'], pr['journal-title']].filter(Boolean).join('. ');
+              if (pr.DOI && !raw.toLowerCase().includes(pr.DOI.toLowerCase())) raw = `${raw} doi:${pr.DOI}`.trim();
+              if (raw) refs.push({ raw, title: pr['article-title'], index: String(refs.length + 1) });
+            });
+          } else {
+            refs.push({ raw: `${d.message?.title?.[0] || doi}`, index: String(refs.length + 1) });
+          }
+        }
+      } catch {}
+    }
+  }
+
+  if (!refs.length) { document.getElementById('progressWrap').classList.remove('visible'); alert('Could not retrieve references from the provided URL or DOI. Try pasting them directly.'); return; }
+  await runVerification(refs);
+}
+
+/* ── FILTER ──────────────────────────────────────────── */
+const matchesFilter = (f, status, notice) => f === 'all' || f === status || (f === 'retracted' && notice === 'retracted');
+
+function setFilter(status, btn) {
+  currentFilter = status;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.ref-card').forEach(c => {
+    c.style.display = matchesFilter(status, c.dataset.status, c.dataset.notice) ? '' : 'none';
+  });
+}
+
+/* ── EXPORT ──────────────────────────────────────────── */
+function exportCSV() {
+  const cell = v => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+  const rows = [['Index','Reference','Status','Note','Matched Title','DOI','Year','Publisher','Source','Notice']];
+  allResults.forEach(({ ref, result: r }) => rows.push([ref.index, ref.raw, LABELS[r.status], r.reason, r.matchedTitle, r.doi, r.year, r.publisher, r.source, NOTICES[r.notice]]));
+  dl(rows.map(r => r.map(cell).join(',')).join('\n'), 'refcheck-results.csv', 'text/csv');
+}
+
+function exportJSON() {
+  dl(JSON.stringify(allResults.map(({ ref, result }) => ({ index: ref.index, reference: ref.raw, ...result })), null, 2), 'refcheck-results.json', 'application/json');
+}
+
+function dl(content, filename, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = filename;
+  a.click();
+}
+
+function copyReport() {
+  const icons = { verified: '[OK]', 'not-found': '[NOT FOUND]', uncertain: '[UNCERTAIN]', unchecked: '[NOT CHECKED]', checking: '[CHECKING]' };
+  const text = allResults.map(({ ref, result }) =>
+    `${result.notice ? `[${NOTICES[result.notice].toUpperCase()}] ` : ''}${icons[result.status] || ''} [${ref.index}] ${ref.raw.substring(0, 100)}${result.doi ? ' | DOI: ' + result.doi : ''}${result.publisher ? ' | ' + result.publisher : ''}`
+  ).join('\n');
+  navigator.clipboard.writeText(text).then(() => alert('Report copied to clipboard.'));
+}
+</script>
+</body>
+</html>
