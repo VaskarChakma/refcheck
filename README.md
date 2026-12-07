@@ -46,6 +46,38 @@ Instead of opening multiple websites and searching one paper at a time, you can 
 
 ✅ Light and dark themes
 
+✅ Live view of database checks
+
+✅ Citation galaxy: the network among your references, with clusters
+
+✅ Timeline, health profile, world map of institutions, and frequently cited works you did not list
+
+✅ Optional on-device relevance score (topic similarity, not proof of support)
+
+✅ Text recognition for scanned PDFs
+
+✅ Installable as an app
+
+✅ Check BibTeX files and export an annotated copy
+
+✅ Suggested corrections with one-click reference or BibTeX copy
+
+✅ Compare co-authors, venue, volume and pages
+
+✅ DBLP and DataCite as extra sources
+
+✅ Find duplicate references
+
+✅ Compare numbered in-text citations with the reference list
+
+✅ Point arXiv preprints to a published version, and link free full text
+
+✅ View references highlighted on the PDF pages
+
+✅ Check several files at once
+
+✅ Review citing sentences beside the abstract (you judge the claim)
+
 ✅ Detect potentially hallucinated references
 
 ✅ Support DOI and paper URL lookups
@@ -66,7 +98,7 @@ RefCheck locates the references section and separates individual citations.
 
 ### Search multiple databases
 
-Each reference is searched against CrossRef, Semantic Scholar, and OpenAlex.
+Each reference is searched against CrossRef, Semantic Scholar, and OpenAlex. DBLP and DataCite are asked when those three cannot verify it.
 
 ### Compare metadata
 
@@ -80,7 +112,7 @@ Each reference is marked as Verified, Needs review, Not found, or Couldn't check
 
 Privacy was a priority from the beginning.
 
-Your files are never uploaded to a server. Reference text is sent to CrossRef, Semantic Scholar and OpenAlex so it can be searched.
+Your files are never uploaded to a server. Reference text is sent to CrossRef, Semantic Scholar, OpenAlex, DBLP and DataCite so it can be searched.
 
 PDF processing happens entirely inside your browser.
 
@@ -99,6 +131,8 @@ CSS
 Vanilla JavaScript
 
 PDF.js
+
+Tesseract.js, Transformers.js and TopoJSON (loaded only when needed)
 
 CrossRef API
 
@@ -128,6 +162,16 @@ Academic institutions
 
 Anyone who wants to verify citations quickly
 
+## Running locally
+
+Clone the repository.
+
+```bash
+git clone https://github.com/cvaskar/citationcheck.github.io.git
+
+```
+
+Open index.html in your browser. Keep insights.js, sw.js, manifest.webmanifest and the two icons in the same folder. Installing as an app works only on a hosted (https) copy.
 
 No installation is required.
 

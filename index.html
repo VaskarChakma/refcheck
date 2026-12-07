@@ -611,6 +611,7 @@ footer a:hover { text-decoration: underline; }
   .charts.visible { grid-template-columns: 1fr; }
   .hero { padding: 3rem 1.25rem 2.5rem; }
   .hero { padding: 2rem 1.25rem; }
+  .files { font-size: 0.62rem; table-layout: fixed; overflow-wrap: anywhere; }
   .tab-btn { flex-direction: column; padding: 0.7rem 0.4rem; font-size: 0.75rem; }
   .input-panel { padding: 1rem; }
   .overview { flex-direction: column; }
@@ -650,6 +651,58 @@ footer a:hover { text-decoration: underline; }
 .bar-row { display: grid; grid-template-columns: minmax(0, 42%) 1fr 2rem; gap: 0.5rem; align-items: center; font-size: 0.72rem; margin-bottom: 0.3rem; }
 .bar-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bar { height: 10px; background: var(--teal-mid); border-radius: 3px; }
+
+/* ADDED FEATURES */
+.note { width: 100%; font-size: 0.775rem; color: var(--teal); }
+.note-warn { color: var(--amber); }
+.note a { color: var(--teal); }
+.suggest, .abstract { font-size: 0.8rem; color: var(--ink-mid); background: var(--ash); border-radius: 6px; padding: 0.6rem 0.75rem; margin: 0.45rem 0; overflow-wrap: anywhere; }
+.abstract { max-height: 11rem; overflow: auto; }
+.contexts { margin: 0.45rem 0 0 1.1rem; color: var(--ink-mid); }
+.fine { font-size: 0.7rem; color: var(--ink-light); margin-top: 0.3rem; }
+.ref-file { display: block; font: 0.65rem 'JetBrains Mono', monospace; color: var(--teal); }
+.insights { font-size: 0.78rem; color: var(--ink-mid); margin-bottom: 0.7rem; overflow-wrap: anywhere; }
+.files { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.72rem; }
+.files th, .files td { border-bottom: 1px solid var(--border); padding: 0.25rem 0.3rem; text-align: left; }
+.pdf-view { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem; }
+.view-bar { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.view-bar select { max-width: 100%; }
+.view-page { position: relative; margin-top: 0.8rem; border: 1px solid var(--border); }
+.view-page canvas { display: block; width: 100%; height: auto; }
+.mark { position: absolute; border: none; padding: 0; cursor: pointer; opacity: 0.35; }
+.mark:hover, .mark:focus { opacity: 0.55; }
+.mark-verified { background: var(--s-verified); } .mark-uncertain { background: var(--s-uncertain); }
+.mark-not-found { background: var(--s-not-found); } .mark-unchecked, .mark-checking { background: var(--s-unchecked); }
+
+/* INSIGHTS */
+#scanBox { margin-top: 1rem; }
+.explore { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; margin-bottom: 1.25rem; }
+.explore-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.9rem; }
+.galaxy-box { position: relative; border-radius: 10px; overflow: hidden; }
+.galaxy-box canvas { display: block; touch-action: none; }
+.galaxy-tip { position: absolute; width: 220px; max-width: 70%; background: #fff; color: #1A1814; font-size: 0.72rem; padding: 0.4rem 0.55rem; border-radius: 6px; pointer-events: none; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.time-bars { display: flex; align-items: flex-end; gap: 1px; height: 130px; }
+.time-bars span { flex: 1; background: var(--ash-dark); border-radius: 2px 2px 0 0; }
+.time-bars span.on { background: var(--teal-mid); }
+.time-ends { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--ink-light); }
+.time-controls { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; margin: 0.6rem 0; font-size: 0.78rem; }
+.time-controls input { flex: 1; min-width: 140px; accent-color: var(--teal-mid); }
+.time-list, .metric-list { list-style: none; font-size: 0.78rem; color: var(--ink-mid); }
+.time-list button { background: none; border: none; color: var(--teal); cursor: pointer; font: inherit; text-align: left; }
+.radar { display: block; width: 100%; max-width: 480px; margin: 0 auto; }
+.radar text { font-size: 12px; fill: var(--ink-mid); }
+.radar-ring { fill: none; stroke: var(--border-dark); }
+.radar-shape { fill: var(--teal-mid); fill-opacity: 0.35; stroke: var(--teal-mid); stroke-width: 2; }
+#ownNames { display: block; width: 100%; margin-top: 0.3rem; padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 6px; background: var(--ash); color: var(--ink); }
+.map { display: block; width: 100%; background: var(--ash); border-radius: 8px; margin-bottom: 0.8rem; }
+.map .land { fill: var(--ash-dark); }
+.map circle { fill: var(--teal-mid); fill-opacity: 0.65; stroke: var(--teal); }
+.missing { padding-left: 1.2rem; font-size: 0.82rem; }
+.missing a { color: var(--teal); }
+.missing .fine { display: block; margin-bottom: 0.4rem; }
+.rel { font-size: 0.75rem; margin-top: 0.3rem; }
+.rel-high { color: var(--green); } .rel-mid { color: var(--amber); } .rel-low { color: var(--red); }
 </style>
 <script>
 (function () {
@@ -659,6 +712,9 @@ footer a:hover { text-decoration: underline; }
   document.documentElement.dataset.theme = t;
 })();
 </script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B6B61">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
@@ -666,11 +722,14 @@ footer a:hover { text-decoration: underline; }
   <div class="logo">Ref<em>Check</em></div>
   <div class="nav-right">
     <span class="nav-tagline">Citation Integrity Verifier</span>
+    <button class="theme-btn" id="btnInstall" onclick="installApp()" hidden>Install app</button>
     <button class="theme-btn" onclick="toggleTheme()" aria-label="Switch light or dark theme">◐ Theme</button>
     <div class="nav-apis">
       <span class="api-pill">CrossRef</span>
       <span class="api-pill">Semantic Scholar</span>
       <span class="api-pill">OpenAlex</span>
+      <span class="api-pill">DBLP</span>
+      <span class="api-pill">DataCite</span>
     </div>
   </div>
 </nav>
@@ -678,7 +737,7 @@ footer a:hover { text-decoration: underline; }
 <div class="hero">
   <div class="hero-eyebrow">Free · No account · Open source</div>
   <h1>Does your citation <em>actually</em> exist?</h1>
-  <p>Check a reference list against CrossRef, Semantic Scholar and OpenAlex, and see exactly which details match.</p>
+  <p>Check PDFs, BibTeX files or pasted references against open scholarly databases, and see exactly which details match.</p>
   <button class="btn-example" onclick="runExample()">▶ Try an example</button>
   <div class="example-hint">Seven references: real, altered, invented and retracted</div>
 </div>
@@ -690,6 +749,7 @@ footer a:hover { text-decoration: underline; }
     <div class="tab-row">
       <button class="tab-btn active" data-tab="pdf" onclick="switchTab('pdf', this)">📄 Upload PDF</button>
       <button class="tab-btn" data-tab="text" onclick="switchTab('text', this)">📋 Paste References</button>
+      <button class="tab-btn" data-tab="bib" onclick="switchTab('bib', this)">📚 BibTeX</button>
       <button class="tab-btn" data-tab="url" onclick="switchTab('url', this)">🔗 DOI or URL</button>
     </div>
     <div class="input-panel">
@@ -697,14 +757,26 @@ footer a:hover { text-decoration: underline; }
       <!-- PDF -->
       <div class="tab-panel active" id="tab-pdf">
         <div class="upload-zone" id="dropZone">
-          <input type="file" accept=".pdf" id="pdfInput" onchange="handleFileSelect(this)">
+          <input type="file" accept=".pdf" id="pdfInput" multiple onchange="chooseFiles('pdf', this.files)">
           <span class="upload-icon">📂</span>
-          <h3>Drop your PDF here or click to browse</h3>
-          <p>Manuscript, preprint, or published paper from any venue</p>
+          <h3>Drop one or more PDFs here or click to browse</h3>
+          <p>Manuscripts, preprints or published papers (up to 10 files)</p>
           <div class="file-chip" id="fileName"></div>
         </div>
-        <div class="notice">RefCheck reads PDF text entirely in your browser using PDF.js. Your file is never uploaded; only the extracted reference text is sent to the three databases to be searched.</div>
+        <div class="notice">RefCheck reads PDF text entirely in your browser using PDF.js. Your file is never uploaded; only extracted reference text is sent to the scholarly databases to be searched.</div>
         <button class="btn-verify" onclick="startPDFVerification()" id="btnPDF" disabled>Verify References in PDF</button>
+      </div>
+
+      <!-- BIBTEX -->
+      <div class="tab-panel" id="tab-bib">
+        <div class="upload-zone" id="bibZone">
+          <input type="file" accept=".bib" id="bibInput" multiple onchange="chooseFiles('bib', this.files)">
+          <span class="upload-icon">📚</span>
+          <h3>Drop .bib files here or click to browse</h3>
+          <p>Checks each entry directly, with no PDF extraction errors</p>
+          <div class="file-chip" id="bibName"></div>
+        </div>
+        <button class="btn-verify" onclick="startBibVerification()" id="btnBib" disabled>Verify BibTeX entries</button>
       </div>
 
       <!-- TEXT -->
@@ -733,6 +805,8 @@ RefCheck will retrieve that paper's own reference list via CrossRef and verify e
         <button class="btn-verify" onclick="startURLVerification()">Fetch and Verify</button>
       </div>
 
+      <div id="scanBox" hidden><canvas id="scanCanvas" aria-hidden="true"></canvas></div>
+
       <!-- PROGRESS -->
       <div class="progress-wrap" id="progressWrap">
         <div class="progress-top">
@@ -753,8 +827,10 @@ RefCheck will retrieve that paper's own reference list via CrossRef and verify e
       <div class="results-heading" id="resultsHeading">References</div>
       <div class="legend" id="legend"></div>
       <div class="alert-line" id="retractedLine" hidden></div>
+      <div class="insights" id="insights"></div>
       <div class="ref-map" id="refMap"></div>
       <div class="overview-note">Select a square to jump to that reference. The percentage leaves out references that couldn't be checked.</div>
+      <button class="btn-ghost" id="btnView" onclick="showPdfView()" hidden>View in PDF</button>
       <button class="btn-ghost" id="btnCard" onclick="downloadCard()">Download report card</button>
       <button class="btn-ghost" id="btnRetry" onclick="retryUnchecked()" hidden>Retry unchecked</button>
     </div>
@@ -764,6 +840,20 @@ RefCheck will retrieve that paper's own reference list via CrossRef and verify e
     <div class="chart"><h3>Publication years</h3><div id="yearChart"></div></div>
     <div class="chart"><h3>Publishers</h3><div id="pubChart"></div></div>
   </div>
+
+  <section class="explore" id="explore" hidden>
+    <div class="explore-head"><div class="results-heading">Explore this bibliography</div>
+      <div class="toolbar-right" id="exploreTabs">
+        <button class="filter-btn" data-view="galaxy" onclick="showTab('galaxy')">✦ Galaxy</button>
+        <button class="filter-btn" data-view="timeline" onclick="showTab('timeline')">Timeline</button>
+        <button class="filter-btn" data-view="health" onclick="showTab('health')">Health profile</button>
+        <button class="filter-btn" data-view="map" onclick="showTab('map')">World map</button>
+        <button class="filter-btn" data-view="missing" onclick="showTab('missing')">Missing papers</button>
+      </div></div>
+    <div id="exploreBody"></div>
+  </section>
+
+  <section class="pdf-view" id="pdfView" hidden></section>
 
   <!-- RESULTS -->
   <div class="results-section" id="resultsSection">
@@ -777,6 +867,7 @@ RefCheck will retrieve that paper's own reference list via CrossRef and verify e
         <button class="filter-btn" data-filter="retracted" onclick="setFilter('retracted', this)">Retracted</button>
       </div>
       <div class="toolbar-right">
+        <button class="btn-ghost" onclick="exportBibtex()">Export BibTeX</button>
         <button class="btn-ghost" onclick="exportCSV()">Export CSV</button>
         <button class="btn-ghost" onclick="exportJSON()">Export JSON</button>
         <button class="btn-ghost" onclick="copyReport()">Copy Report</button>
@@ -797,7 +888,7 @@ RefCheck will retrieve that paper's own reference list via CrossRef and verify e
       <div class="how-card">
         <div class="how-step">Step 02</div>
         <h4>Query</h4>
-        <p>Each reference is looked up by identifier and title in CrossRef, Semantic Scholar, and OpenAlex. No account is needed.</p>
+        <p>Each reference is looked up by identifier and title in CrossRef, Semantic Scholar, and OpenAlex, then DBLP and DataCite if needed. No account is needed.</p>
       </div>
       <div class="how-card">
         <div class="how-step">Step 03</div>
@@ -815,15 +906,15 @@ RefCheck will retrieve that paper's own reference list via CrossRef and verify e
 </div>
 
 <footer>
-  <p>RefCheck uses <a href="https://api.crossref.org" target="_blank">CrossRef</a>, <a href="https://api.semanticscholar.org" target="_blank">Semantic Scholar</a>, and <a href="https://openalex.org" target="_blank">OpenAlex</a> — three free, open scholarly infrastructure APIs.</p>
-  <p style="margin-top:0.3rem">No files are stored. PDF processing happens in your browser. A record missing from these databases does not prove a reference is fake.</p>
+  <p>RefCheck uses <a href="https://api.crossref.org" target="_blank">CrossRef</a>, <a href="https://api.semanticscholar.org" target="_blank">Semantic Scholar</a>, and <a href="https://openalex.org" target="_blank">OpenAlex</a>, plus DBLP and DataCite as extra sources.</p>
+  <p style="margin-top:0.3rem">No files are stored. PDF processing happens in your browser. Optional features download libraries or a model from jsDelivr and Hugging Face. A record missing from these databases does not prove a reference is fake.</p>
 </footer>
 
 <script>
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 let allResults = [];
-let selectedFile = null;
+let runInfo = { files: [], pdfs: [], cites: [], errors: [] };
 let currentFilter = 'all';
 
 /* ── PUBLISHER DETECTION ─────────────────────────────── */
@@ -869,32 +960,6 @@ function switchTab(name, btn) {
   document.getElementById('tab-' + name).classList.add('active');
   btn.classList.add('active');
 }
-
-/* ── FILE HANDLING ───────────────────────────────────── */
-function handleFileSelect(input) {
-  if (input.files[0]) {
-    selectedFile = input.files[0];
-    const chip = document.getElementById('fileName');
-    chip.textContent = selectedFile.name;
-    chip.style.display = 'inline-block';
-    document.getElementById('btnPDF').disabled = false;
-  }
-}
-
-const dz = document.getElementById('dropZone');
-dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragging'); });
-dz.addEventListener('dragleave', () => dz.classList.remove('dragging'));
-dz.addEventListener('drop', e => {
-  e.preventDefault(); dz.classList.remove('dragging');
-  const file = e.dataTransfer.files[0];
-  if (file && file.type === 'application/pdf') {
-    selectedFile = file;
-    const chip = document.getElementById('fileName');
-    chip.textContent = file.name;
-    chip.style.display = 'inline-block';
-    document.getElementById('btnPDF').disabled = false;
-  }
-});
 
 /* ── PDF EXTRACTION ──────────────────────────────────── */
 async function extractPDFText(file) {
@@ -1134,6 +1199,7 @@ function isReferenceContinuation(line) {
   if (!trimmed) return false;
   if (shouldSkipPDFLine(trimmed) || isLikelyBiographyStart(trimmed)) return false;
   return trimmed.length > 18 ||
+    /^(?:18|19|20)\d{2}[a-z]?\.$/.test(trimmed) ||
     /\b10\.\d{4,}\//i.test(trimmed) ||
     /\b(?:IEEE|ACM|Springer|Elsevier|Wiley|vol\.?|volume|no\.?|issue|pp\.?|pages?|doi|journal|proceedings|conference|transactions|trans\.|commun\.|access|proc\.)\b/i.test(trimmed) ||
     /^[,.;:)]/.test(trimmed) ||
@@ -1292,7 +1358,7 @@ function extractMeta(raw, knownTitle) {
 /* ── API CALLS ───────────────────────────────────────── */
 const CONTACT_EMAIL = 'refcheck@opentool.io';   // replace with your own address
 const SOURCES = ['CrossRef', 'Semantic Scholar', 'OpenAlex'];
-const MIN_GAP = { 'CrossRef': 350, 'Semantic Scholar': 1100, 'OpenAlex': 150 };
+const MIN_GAP = { 'DBLP': 1100, 'DataCite': 300, 'CrossRef': 350, 'Semantic Scholar': 1100, 'OpenAlex': 150 };
 const nextSlot = {};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -1326,14 +1392,22 @@ const unflag = t => String(t || '').replace(/^\s*(retracted(\s+article)?|withdra
 function fromCrossRef(w) {
   return { source: 'CrossRef', notice: crossRefNotice(w), title: [unflag(w.title?.[0]), w.subtitle?.[0]].filter(Boolean).join(': '), mainTitle: unflag(w.title?.[0]),
     authors: (w.author || []).map(a => a.family || a.name).filter(Boolean),
+    people: (w.author || []).map(a => a.family ? { given: a.given, family: a.family } : a.name).filter(Boolean),
+    venue: w['container-title']?.[0], volume: w.volume, pages: w.page, abstract: w.abstract,
     year: (w.published || w.issued)?.['date-parts']?.[0]?.[0], doi: w.DOI, url: w.URL, publisher: w.publisher };
 }
 function fromS2(p) {
   return { source: 'Semantic Scholar', title: unflag(p.title), fullNames: true, authors: (p.authors || []).map(a => a.name).filter(Boolean),
+    people: (p.authors || []).map(a => a.name).filter(Boolean), venue: p.journal?.name || p.venue,
+    volume: p.journal?.volume, pages: p.journal?.pages?.trim(), abstract: p.abstract, oaUrl: p.openAccessPdf?.url,
     year: p.year, doi: p.externalIds?.DOI, url: p.url };
 }
 function fromOpenAlex(w) {
   return { source: 'OpenAlex', notice: w.is_retracted || /^\s*retracted\b/i.test(w.title || '') ? 'retracted' : null, title: unflag(w.title), fullNames: true, authors: (w.authorships || []).map(a => a.author?.display_name).filter(Boolean),
+    people: (w.authorships || []).map(a => a.author?.display_name).filter(Boolean),
+    venue: w.primary_location?.source?.display_name, volume: w.biblio?.volume,
+    pages: [w.biblio?.first_page, w.biblio?.last_page].filter(Boolean).join('-'),
+    abstract: fromInverted(w.abstract_inverted_index), oaUrl: w.best_oa_location?.pdf_url || w.open_access?.oa_url,
     year: w.publication_year, doi: bareDoi(w.doi), url: w.primary_location?.landing_page_url || w.id };
 }
 
@@ -1341,7 +1415,7 @@ function fromOpenAlex(w) {
 async function querySource(source, meta) {
   const q = encodeURIComponent((meta.title || meta.searchText || '').substring(0, 180));
   const S2 = 'https://api.semanticscholar.org/graph/v1/paper/';
-  const F = 'fields=title,year,authors,externalIds,url';
+  const F = 'fields=title,year,authors,externalIds,url,venue,journal,abstract,openAccessPdf';
   let idUrl = null, searchUrl, one, many;
   if (source === 'CrossRef') {
     if (meta.doi) idUrl = `https://api.crossref.org/works/${encodeURIComponent(meta.doi)}?mailto=${CONTACT_EMAIL}`;
@@ -1502,8 +1576,10 @@ function searchLinks(meta) {
 
 /* ── VERDICT ─────────────────────────────────────────── */
 function decide(meta, replies) {
-  const answered = replies.filter(r => r.ok);
-  const failed = replies.filter(r => !r.ok).map(r => r.source);
+  const core = replies.filter(r => SOURCES.includes(r.source));
+  const answered = core.filter(r => r.ok);
+  const failed = core.filter(r => !r.ok).map(r => r.source);
+  const searched = replies.filter(r => r.ok).map(r => r.source);
   const sources = replies.map(r => ({ name: r.source, state: !r.ok ? 'error' : (r.byId || r.found.some(f => compare(meta, f).title >= 0.85)) ? 'hit' : 'miss' }));
   const byId = bestOf(meta, replies.map(r => r.byId).filter(Boolean));
   const search = bestOf(meta, replies.flatMap(r => r.found));
@@ -1545,7 +1621,7 @@ function decide(meta, replies) {
   if (search && search.cmp.title >= 0.55) return out('uncertain', 'Only a partial title match was found. Compare the details below.', search);
   if (answered.length < 2) return out('unchecked', `Could not reach ${failed.join(', ')}, so this reference was not judged. Try again in a minute.`);
   const note = failed.length ? ` ${failed.join(', ')} could not be reached.` : '';
-  return out('not-found', `No matching record found in ${answered.map(r => r.source).join(', ')}.${note}`, search && search.cmp.title >= 0.3 ? search : null);
+  return out('not-found', `No matching record found in ${searched.join(', ')}.${note}`, search && search.cmp.title >= 0.3 ? search : null);
 }
 
 /* ── VERIFY ONE REF ──────────────────────────────────── */
@@ -1560,11 +1636,16 @@ async function addNotice(result, replies) {
     if (r.ok && r.data?.message) same.push(fromCrossRef(r.data.message));
   }
   result.notice = same.some(r => r.notice === 'retracted') ? 'retracted' : same.some(r => r.notice === 'concern') ? 'concern' : null;
+  if (result.checks === null || result.checks.title >= 0.85) {
+    result.record = buildRecord(result, same);
+    result.published = publishedVersion(result.meta, replies);
+  }
   return result;
 }
 
 async function verifyOne(ref, onSource) {
   const meta = extractMeta(ref.raw, ref.title);
+  if (ref.year) meta.year = ref.year;
   if (!meta.bare && !meta.title) {
     return { status: 'uncertain', reason: 'Could not extract a title to search for.', meta, searchLinks: searchLinks(meta), sources: [] };
   }
@@ -1574,7 +1655,14 @@ async function verifyOne(ref, onSource) {
     onSource?.(s, !reply.ok ? 'error' : hit ? 'hit' : 'miss');
     return reply;
   }));
-  return addNotice(decide(meta, replies), replies);
+  let result = decide(meta, replies);
+  if (result.status !== 'verified') {
+    const extra = await Promise.all(EXTRA_SOURCES.map(s => queryExtra(s, meta)));
+    replies.push(...extra);
+    result = decide(meta, replies);
+    extra.forEach(x => onSource?.(x.source, !x.ok ? 'error' : x.byId || x.found.some(f => compare(meta, f).title >= 0.85) ? 'hit' : 'miss'));
+  }
+  return addNotice(result, replies);
 }
 
 /* ── RENDER ──────────────────────────────────────────── */
@@ -1595,7 +1683,8 @@ function evidenceHTML(r) {
     ['Title', c.title >= 0.85 ? m.title && simScore(m.title, r.matchedTitle) >= 0.85 ? m.title : r.matchedTitle : m.title, r.matchedTitle, mark(c.title >= 0.85 ? true : c.title >= 0.55 ? 'near' : false)],
     ['First author', c.author === true ? r.matchedAuthors[0] : c.author === false ? 'Name not in your reference' : '', r.matchedAuthors?.[0], mark(c.author)],
     ['Year', m.year, r.year, mark(c.year)],
-    ['DOI', m.doi, r.doi, mark(c.doi)]
+    ['DOI', m.doi, r.doi, mark(c.doi)],
+    ...detailRows(r)
   ];
   return `<table class="evidence">
     <thead><tr><th>Field</th><th>Your reference</th><th>Database record</th><th>Result</th></tr></thead>
@@ -1618,10 +1707,12 @@ function renderCard(ref, result, i) {
       ${result.matchedTitle ? `<div class="ref-matched">${st === 'not-found' ? 'Closest record, not a match' : 'Record'}: ${esc(result.matchedTitle)}</div>` : ''}
       <div class="src-row">${(result.sources || []).map(s => `<span class="src src-${s.state}">${esc(s.name)}: ${STATES[s.state]}</span>`).join('')}</div>
       ${evidence ? `<details class="ev-wrap"${open ? ' open' : ''}><summary>Compare field by field</summary>${evidence}</details>` : ''}
+      ${extrasHTML(i)}
       <div class="ref-links">
         ${result.doi ? `<span class="ref-doi">${link('https://doi.org/' + result.doi, 'DOI: ' + esc(result.doi))}</span>` : ''}
         ${result.publisher ? `<span class="ref-pub-badge">${esc(result.publisher)}</span>` : ''}
         ${link(result.url, 'Open record')}
+        ${link(result.record?.oaUrl, 'Free full text')}
         ${st !== 'verified' ? link(result.searchLinks?.scholar, 'Google Scholar') + link(result.searchLinks?.google, 'Google Search') + link(result.searchLinks?.researchgate, 'ResearchGate') : ''}
       </div>
     </div>`;
@@ -1630,7 +1721,7 @@ function renderCard(ref, result, i) {
   return `<div class="ref-card ${st}" id="rcard-${i}" data-status="${st}" data-notice="${result.notice || ''}" tabindex="-1"${show ? '' : ' style="display:none"'}>
     <div class="ref-top">
       <span class="ref-num">[${esc(String(ref.index || i + 1))}]</span>
-      <span class="ref-text">${esc(ref.raw.substring(0, 320))}${ref.raw.length > 320 ? '…' : ''}</span>
+      <span class="ref-text">${ref.file && runInfo.files.length > 1 ? `<span class="ref-file">${esc(ref.file)}</span>` : ''}${esc(ref.raw.substring(0, 320))}${ref.raw.length > 320 ? '…' : ''}</span>
       ${result.notice ? `<span class="flag">⚠ ${NOTICES[result.notice]}</span>` : ''}
       <span class="status-badge b-${st}">${ICONS[st]} ${LABELS[st]}</span>
     </div>
@@ -1641,10 +1732,13 @@ function renderCard(ref, result, i) {
 /* ── MAIN VERIFICATION FLOW ──────────────────────────── */
 let running = false;
 
-async function runVerification(refs) {
+async function runVerification(refs, info) {
   if (running) return;
   if (!refs.length) { document.getElementById('progressWrap').classList.remove('visible'); alert('No references were detected. Please check the input and try again.'); return; }
   allResults = refs.map(ref => ({ ref, result: { status: 'checking' } }));
+  runInfo = info || { files: [], pdfs: [], cites: [], errors: [] };
+  document.getElementById('pdfView').hidden = true;
+  resetExplore();
   setFilter('all', document.querySelector('[data-filter="all"]'));
   document.getElementById('overview').classList.add('visible');
   document.getElementById('resultsSection').classList.add('visible');
@@ -1663,17 +1757,21 @@ async function checkItems(indexes) {
   indexes.forEach(i => { allResults[i].result = { status: 'checking' }; redraw(i); });
   updateOverview();
   setProgress(0, total, 'Contacting databases…');
+  resetExplore();
+  scan.start(indexes);
 
   async function worker() {
     while (queue.length) {
       const i = queue.shift();
       const { ref } = allResults[i];
       const onSource = (name, state) => {
+        scan.pulse(name, i, state);
         const chip = document.querySelector(`#rcard-${i} [data-src="${name}"]`);
         if (chip) { chip.className = 'src src-' + state; chip.textContent = `${name}: ${STATES[state]}`; }
       };
       try { allResults[i].result = await verifyOne(ref, onSource); }
       catch (e) { allResults[i].result = { status: 'unchecked', reason: 'Something went wrong while checking: ' + e.message, sources: [] }; }
+      scan.settle(i, allResults[i].result.status);
       redraw(i);
       updateOverview();
       setProgress(++done, total, `Checked ${done} of ${total}`);
@@ -1683,11 +1781,15 @@ async function checkItems(indexes) {
   document.getElementById('progressWrap').classList.remove('visible');
   running = false;
   setBusy(false);
+  findDuplicates();
+  allResults.forEach((_, i) => redraw(i));
   updateOverview();
+  scan.stop();
+  buildExplore();
 }
 
 function setBusy(on) {
-  document.querySelectorAll('.btn-verify, .btn-example').forEach(b => b.disabled = on || (b.id === 'btnPDF' && !selectedFile));
+  document.querySelectorAll('.btn-verify, .btn-example').forEach(b => b.disabled = on || (b.id === 'btnPDF' && !selectedFiles.length) || (b.id === 'btnBib' && !bibFiles.length));
 }
 
 function retryUnchecked() {
@@ -1720,6 +1822,7 @@ function updateOverview() {
   line.hidden = !retracted;
   line.textContent = `⚠ ${retracted} retracted ${retracted === 1 ? 'work' : 'works'} in this list`;
   updateCharts();
+  updateInsights();
 }
 
 function jumpTo(i) {
@@ -1826,21 +1929,6 @@ function setProgress(done, total, text) {
 }
 
 /* ── START FUNCTIONS ─────────────────────────────────── */
-async function startPDFVerification() {
-  if (!selectedFile) return;
-  setProgress(0, 1, 'Extracting text from PDF…');
-  try {
-    const text = await extractPDFText(selectedFile);
-    setProgress(0, 1, 'Parsing reference section…');
-    const refs = parseReferencesFromText(text);
-    if (!refs.length) { document.getElementById('progressWrap').classList.remove('visible'); alert('No reference list was detected in this PDF. Try the Paste References tab instead.'); return; }
-    await runVerification(refs);
-  } catch (e) {
-    document.getElementById('progressWrap').classList.remove('visible');
-    alert('Error reading PDF: ' + e.message);
-  }
-}
-
 async function startTextVerification() {
   const text = document.getElementById('refTextarea').value.trim();
   if (!text) return;
@@ -1891,7 +1979,7 @@ const matchesFilter = (f, status, notice) => f === 'all' || f === status || (f =
 
 function setFilter(status, btn) {
   currentFilter = status;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('.ref-card').forEach(c => {
     c.style.display = matchesFilter(status, c.dataset.status, c.dataset.notice) ? '' : 'none';
@@ -1901,13 +1989,13 @@ function setFilter(status, btn) {
 /* ── EXPORT ──────────────────────────────────────────── */
 function exportCSV() {
   const cell = v => { let t = String(v ?? ''); if (/^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
-  const rows = [['Index','Reference','Status','Note','Matched Title','DOI','Year','Publisher','Source','Notice']];
-  allResults.forEach(({ ref, result: r }) => rows.push([ref.index, ref.raw, LABELS[r.status], r.reason, r.matchedTitle, r.doi, r.year, r.publisher, r.source, NOTICES[r.notice]]));
+  const rows = [['Index','Reference','Status','Note','Matched Title','DOI','Year','Publisher','Source','Notice','File','Duplicate','Venue','Suggested reference']];
+  allResults.forEach(({ ref, result: r, dup }) => rows.push([ref.index, ref.raw, LABELS[r.status], r.reason, r.matchedTitle, r.doi, r.year, r.publisher, r.source, NOTICES[r.notice], ref.file, dup, r.record?.venue, r.record ? formatReference(r.record) : '']));
   dl(rows.map(r => r.map(cell).join(',')).join('\n'), 'refcheck-results.csv', 'text/csv');
 }
 
 function exportJSON() {
-  dl(JSON.stringify(allResults.map(({ ref, result }) => ({ index: ref.index, reference: ref.raw, ...result })), null, 2), 'refcheck-results.json', 'application/json');
+  dl(JSON.stringify(allResults.map(({ ref, result, dup }) => ({ index: ref.index, file: ref.file, reference: ref.raw, citedIn: ref.contexts, duplicate: dup, ...result })), null, 2), 'refcheck-results.json', 'application/json');
 }
 
 function dl(content, filename, type) {
@@ -1924,6 +2012,541 @@ function copyReport() {
   ).join('\n');
   navigator.clipboard.writeText(text).then(() => alert('Report copied to clipboard.'));
 }
+
+/* ══ EXTRA SOURCES (asked only when the main three cannot verify) ══ */
+const EXTRA_SOURCES = ['DBLP', 'DataCite'];
+const extraFailures = { DBLP: 0, DataCite: 0 };
+const asList = v => v == null ? [] : Array.isArray(v) ? v : [v];
+
+function fromDblp(hit) {
+  const i = hit.info || {};
+  const people = asList(i.authors?.author).map(a => String(a.text || a).replace(/\s+\d{4}$/, ''));
+  return { source: 'DBLP', title: String(i.title || '').replace(/\.$/, ''), authors: people, people, fullNames: true,
+    year: Number(i.year) || undefined, doi: i.doi, url: i.ee ? asList(i.ee)[0] : i.url,
+    venue: asList(i.venue)[0], volume: i.volume, pages: i.pages };
+}
+function fromDataCite(d) {
+  const a = d.attributes || {};
+  const creators = a.creators || [];
+  return { source: 'DataCite', title: a.titles?.[0]?.title || '', fullNames: !creators[0]?.familyName,
+    authors: creators.map(c => c.familyName || c.name).filter(Boolean),
+    people: creators.map(c => c.familyName ? { given: c.givenName, family: c.familyName } : c.name).filter(Boolean),
+    year: a.publicationYear, doi: a.doi, url: a.url, venue: a.container?.title || a.publisher?.name || a.publisher,
+    abstract: a.descriptions?.find(x => x.descriptionType === 'Abstract')?.description };
+}
+
+async function queryExtra(source, meta) {
+  const out = { source, ok: false, byId: null, found: [], idChecked: false };
+  if (extraFailures[source] >= 3) return out;
+  const title = (meta.title || '').replace(/["\\]/g, ' ').substring(0, 180);
+  let r = null;
+  if (source === 'DataCite' && meta.doi) {
+    r = await apiGet(source, `https://api.datacite.org/dois/${encodeURIComponent(meta.doi)}`);
+    if (r.ok) { out.ok = true; out.idChecked = true; out.byId = r.data?.data ? fromDataCite(r.data.data) : null; }
+  }
+  if (!out.byId && title) {
+    r = await apiGet(source, source === 'DBLP'
+      ? `https://dblp.org/search/publ/api?q=${encodeURIComponent(title)}&format=json&h=5`
+      : `https://api.datacite.org/dois?query=${encodeURIComponent(`titles.title:"${title}"`)}&page%5Bsize%5D=5`);
+    if (r.ok) {
+      out.ok = true;
+      out.found = source === 'DBLP' ? asList(r.data?.result?.hits?.hit).map(fromDblp) : (r.data?.data || []).map(fromDataCite);
+    }
+  }
+  if (r) extraFailures[source] = r.ok ? 0 : extraFailures[source] + 1;
+  return out;
+}
+
+/* ══ RECORD DETAILS ══ */
+const stripTags = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+function fromInverted(index) {
+  if (!index) return '';
+  const words = [];
+  Object.entries(index).forEach(([w, at]) => at.forEach(i => words[i] = w));
+  return words.join(' ');
+}
+const isPreprint = r => /^10\.48550\//i.test(r.doi || '') || /arxiv|^corr$/i.test(r.venue || '');
+
+/* Combine what the sources say about the matched work. */
+function buildRecord(result, same) {
+  const pick = key => same.map(r => r[key]).find(v => v !== undefined && v !== null && v !== '');
+  const people = same.map(r => r.people || []).sort((a, b) =>
+    (typeof b[0] === 'object') - (typeof a[0] === 'object') || b.length - a.length)[0] || [];
+  return { title: result.matchedTitle, people, year: result.year, doi: result.doi, url: result.url,
+    venue: pick('venue'), volume: pick('volume'), pages: pick('pages'),
+    abstract: stripTags(pick('abstract')), oaUrl: pick('oaUrl') };
+}
+
+function publishedVersion(meta, replies) {
+  if (!meta.arxivId && !/arxiv/i.test(meta.raw)) return null;
+  const found = replies.flatMap(r => [r.byId, ...r.found]).filter(Boolean)
+    .filter(r => r.doi && r.venue && !isPreprint(r) && compare(meta, r).title >= 0.95 && compare(meta, r).author === true);
+  return found.length ? { venue: found[0].venue, year: found[0].year, doi: found[0].doi } : null;
+}
+
+/* ══ DEEPER COMPARISON (informative: it does not change the verdict) ══ */
+const nameText = p => typeof p === 'object' ? [p.given, p.family].filter(Boolean).join(' ') : p;
+const MINOR = new Set(['of', 'the', 'and', 'on', 'in', 'for', 'a', 'an', 'journal', 'proceedings', 'proc']);
+
+function venueFound(text, venue) {
+  const have = norm(text).split(' ');
+  const want = norm(venue).split(' ').filter(w => w && !MINOR.has(w));
+  if (!want.length) return false;
+  if ((' ' + have.join(' ') + ' ').includes(' ' + norm(venue) + ' ')) return true;
+  const hit = want.filter(w => have.some(h => h === w || (h.length >= 3 && w.startsWith(h)))).length;
+  return hit / want.length >= 0.7;
+}
+
+function detailRows(result) {
+  const rec = result.record, m = result.meta;
+  if (!rec || !result.checks || result.checks.title < 0.85) return [];
+  const text = m.raw.replace(/(?:https?:\/\/\S+|\b10\.\d{4,}\/\S+|\barXiv[:\s]+\d{4}\.\d{4,5}(?:v\d+)?)/ig, ' ');
+  const rows = [];
+  const others = rec.people.slice(1);
+  if (others.length) {
+    const named = others.filter(p => authorMatches(m.raw, nameText(p), typeof p !== 'object')).length;
+    const etal = /\bet\s+al\b/i.test(m.raw);
+    rows.push(['Co-authors', `${named} of ${others.length} named${etal ? ' (uses “et al.”)' : ''}`, others.slice(0, 6).map(nameText).join(', ') + (others.length > 6 ? '…' : ''),
+      named === others.length ? ['ok', '✓ Match'] : etal ? ['na', '– Shortened list'] : ['near', '≈ Not all found']]);
+  }
+  if (rec.venue) {
+    const ok = venueFound(text, rec.venue);
+    rows.push(['Journal or venue', ok ? 'Found' : '', rec.venue, ok ? ['ok', '✓ Match'] : ['near', '≈ Not confirmed']]);
+  }
+  const numbers = new Set(text.match(/\d+/g) || []);
+  if (rec.volume) {
+    const stated = text.match(/\bvol(?:ume|\.)?\s*(\d+)/i)?.[1];
+    const ok = numbers.has(String(rec.volume));
+    rows.push(['Volume', stated || (ok ? String(rec.volume) : ''), rec.volume,
+      ok ? ['ok', '✓ Match'] : stated ? ['bad', '✗ Differs'] : ['na', '– Not compared']]);
+  }
+  if (rec.pages) {
+    const first = String(rec.pages).split(/[-–]/)[0].trim();
+    const stated = text.match(/\bpp?\.\s*(\d+(?:\s*[-–]+\s*\d+)?)/i)?.[1] || text.match(/[:,]\s*(\d+\s*[-–]+\s*\d+)/)?.[1];
+    const ok = numbers.has(first);
+    rows.push(['Pages', stated || (ok ? first : ''), rec.pages,
+      ok ? ['ok', '✓ Match'] : stated ? ['bad', '✗ Differs'] : ['na', '– Not compared']]);
+  }
+  return rows;
+}
+
+/* ══ SUGGESTED REFERENCE AND BIBTEX ══ */
+const initialsOf = g => String(g || '').split(/[\s.]+/).filter(Boolean).map(w => w.split('-').map(x => x[0] + '.').join('-')).join(' ');
+function formatReference(rec) {
+  const names = rec.people.map(p => typeof p === 'object' ? [p.family, initialsOf(p.given)].filter(Boolean).join(', ') : p);
+  const authors = names.length > 20 ? names.slice(0, 19).join(', ') + ', … ' + names[names.length - 1]
+    : names.length > 1 ? names.slice(0, -1).join(', ') + ', & ' + names[names.length - 1] : names[0] || '';
+  const place = [rec.venue, rec.volume, rec.pages].filter(Boolean).join(', ');
+  const end = t => /[.?!]$/.test(t) ? t : t + '.';
+  return [authors, rec.year ? `(${rec.year}).` : '', end(stripTags(rec.title)), place ? end(place) : '', rec.doi ? 'https://doi.org/' + rec.doi : '']
+    .filter(Boolean).join(' ');
+}
+
+const texSafe = v => String(v).replace(/[{}\\]/g, '').replace(/([&%#_$])/g, '\\$1');
+function bibKey(rec) {
+  const first = rec.people[0];
+  const family = typeof first === 'object' ? first.family : String(first || 'ref').split(' ').pop();
+  const word = fold(stripTags(rec.title)).split(/[^a-z0-9]+/).find(w => w.length > 3) || '';
+  return (fold(family).replace(/[^a-z0-9]/g, '') || 'ref') + (rec.year || '') + word;
+}
+function bibEntry(type, key, fields) {
+  const body = Object.entries(fields).filter(([, v]) => v)
+    .map(([k, v]) => `  ${k} = {${v}}`).join(',\n');
+  return `@${type}{${key},\n${body}\n}`;
+}
+function recordFields(rec) {
+  return {
+    author: texSafe(rec.people.map(p => typeof p === 'object' ? [p.family, p.given].filter(Boolean).join(', ') : p).join(' and ')),
+    title: texSafe(stripTags(rec.title)), year: rec.year, journal: rec.venue && texSafe(rec.venue),
+    volume: rec.volume && texSafe(rec.volume), pages: rec.pages && String(rec.pages).replace(/\s*[-–]+\s*/, '--'),
+    doi: rec.doi
+  };
+}
+const recordBibtex = rec => bibEntry(rec.venue ? 'article' : 'misc', bibKey(rec), recordFields(rec));
+
+/* ══ BIBTEX UPLOAD ══ */
+const TEX_ACCENT = { "'": '\u0301', '`': '\u0300', '^': '\u0302', '"': '\u0308', '~': '\u0303', '=': '\u0304', '.': '\u0307', c: '\u0327', v: '\u030C', u: '\u0306', H: '\u030B', k: '\u0328', r: '\u030A' };
+const TEX_LETTER = { o: 'ø', O: 'Ø', l: 'ł', L: 'Ł', ss: 'ß', ae: 'æ', AE: 'Æ', oe: 'œ', OE: 'Œ', aa: 'å', AA: 'Å', i: 'i', j: 'j' };
+function deTex(s) {
+  return String(s)
+    .replace(/\\(['`^"~=.])\s*\{?\s*\\?([A-Za-z])\}?/g, (_, a, c) => c + TEX_ACCENT[a])
+    .replace(/\\([cvuHkr])(?:\s*\{\s*\\?([A-Za-z])\s*\}|\s+([A-Za-z]))/g, (_, a, c, d) => (c || d) + TEX_ACCENT[a])
+    .replace(/\\(ss|ae|AE|oe|OE|aa|AA|o|O|l|L|i|j)(?![A-Za-z])\s*/g, (_, x) => TEX_LETTER[x])
+    .replace(/\\([&%#_$])/g, '$1')
+    .replace(/\\[A-Za-z]+\s*/g, '')
+    .replace(/[{}$]/g, '').replace(/~/g, ' ').replace(/\s+/g, ' ').trim().normalize('NFC');
+}
+
+function parseBibtex(src) {
+  const entries = [], macros = {};
+  const at = /@\s*(\w+)\s*([{(])/g;
+  let m;
+  while ((m = at.exec(src))) {
+    const type = m[1].toLowerCase(), close = m[2] === '{' ? '}' : ')';
+    let i = at.lastIndex, depth = 0;
+    for (; i < src.length; i++) {
+      if (src[i] === '{') depth++;
+      else if (src[i] === '}' && depth) depth--;
+      else if (src[i] === close && !depth) break;
+    }
+    const body = src.slice(at.lastIndex, i);
+    const original = src.slice(m.index, i + 1);
+    at.lastIndex = i + 1;
+    if (type === 'comment' || type === 'preamble') continue;
+    const comma = body.indexOf(',');
+    const key = type === 'string' ? '' : body.slice(0, comma).trim();
+    let rest = type === 'string' ? body : body.slice(comma + 1);
+    const fields = {};
+    let f;
+    while ((f = rest.match(/^[\s,#]*([\w-]+)\s*=\s*/))) {
+      rest = rest.slice(f[0].length);
+      let value = '';
+      for (;;) {
+        if (rest[0] === '{' || rest[0] === '"') {
+          const quote = rest[0] === '"';
+          let j = 1, d = 0;
+          for (; j < rest.length; j++) {
+            if (rest[j] === '{') d++;
+            else if (rest[j] === '}') { if (!d && !quote) break; d--; }
+            else if (quote && rest[j] === '"' && !d && rest[j - 1] !== '\\') break;
+          }
+          value += rest.slice(1, j);
+          rest = rest.slice(j + 1);
+        } else {
+          const bare = rest.match(/^[^,#\s]*/)[0];
+          value += macros[bare.toLowerCase()] ?? bare;
+          rest = rest.slice(bare.length);
+        }
+        const more = rest.match(/^\s*#\s*/);
+        if (!more) break;
+        rest = rest.slice(more[0].length);
+      }
+      fields[f[1].toLowerCase()] = value.trim();
+    }
+    if (type === 'string') Object.entries(fields).forEach(([k, v]) => macros[k] = v);
+    else if (comma >= 0) entries.push({ type, key, fields, original });
+  }
+  return entries;
+}
+
+function bibToRef(entry, n) {
+  const f = Object.fromEntries(Object.entries(entry.fields).map(([k, v]) => [k, deTex(v)]));
+  const authors = (f.author || f.editor || '').split(/\s+and\s+/).filter(a => a && a !== 'others').join('; ');
+  const arxiv = f.eprint && /^\d{4}\.\d{4,5}/.test(f.eprint) ? f.eprint : '';
+  const raw = [authors && authors + '.', f.title && `"${f.title.replace(/["“”]/g, "'")}",`,
+    [f.journal || f.booktitle, f.volume && 'vol. ' + f.volume, f.pages && 'pp. ' + f.pages.replace(/--/g, '-'), f.year].filter(Boolean).join(', ') + '.',
+    f.doi && 'doi:' + bareDoi(f.doi), arxiv && 'arXiv:' + arxiv].filter(Boolean).join(' ');
+  return { raw, title: f.title, year: f.year?.match(/\d{4}/)?.[0], index: String(n), bib: entry };
+}
+
+/* Verified entries only gain fields they were missing. Nothing you wrote is overwritten. */
+function exportBibtex() {
+  const out = allResults.map(({ ref, result: r }) => {
+    const notes = [];
+    if (r.status !== 'verified') notes.push(`${LABELS[r.status]}. ${r.reason || ''}`);
+    if (r.notice) notes.push(NOTICES[r.notice].toUpperCase());
+    const differs = detailRows(r).filter(x => x[3][0] === 'bad').map(x => `${x[0].toLowerCase()} (database: ${x[2]})`);
+    if (differs.length) notes.push('Check ' + differs.join(', '));
+    const comment = notes.map(n => `% RefCheck: ${n.replace(/[\r\n@]+/g, ' ')}\n`).join('');
+    const good = r.status === 'verified' && r.record;
+    if (ref.bib) {
+      if (!good) return comment + ref.bib.original;
+      const add = recordFields(r.record), fields = { ...ref.bib.fields };
+      const added = ['doi', 'volume', 'pages', 'journal'].filter(k => add[k] && !fields[k] && !(k === 'journal' && fields.booktitle));
+      if (!added.length) return comment + ref.bib.original;
+      added.forEach(k => fields[k] = add[k]);
+      return `${comment}% RefCheck added: ${added.join(', ')}\n${bibEntry(ref.bib.type, ref.bib.key, fields)}`;
+    }
+    return good ? comment + recordBibtex(r.record) : `${comment}% Original: ${ref.raw.replace(/[\r\n@]+/g, ' ')}`;
+  });
+  dl(out.join('\n\n') + '\n', 'refcheck-cleaned.bib', 'text/plain');
+}
+
+function copyText(text, button) {
+  navigator.clipboard.writeText(text).then(() => {
+    const old = button.textContent;
+    button.textContent = 'Copied ✓';
+    setTimeout(() => button.textContent = old, 1500);
+  }, () => alert('Could not copy to the clipboard.'));
+}
+const copySuggestion = (i, b) => copyText(formatReference(allResults[i].result.record), b);
+const copyBib = (i, b) => copyText(recordBibtex(allResults[i].result.record), b);
+
+/* ══ DUPLICATES ══ */
+function findDuplicates() {
+  const seen = new Map();
+  allResults.forEach(item => item.dup = null);
+  allResults.forEach(item => {
+    const r = item.result, m = r.meta;
+    if (!m) return;
+    const title = norm(m.title);
+    const doi = (m.doi || (r.status === 'verified' && r.doi) || '').toLowerCase();
+    const keys = [doi && 'doi:' + doi, title.split(' ').length >= 4 && 'title:' + title].filter(Boolean)
+      .map(k => (item.ref.file || '') + '|' + k);
+    const earlier = keys.map(k => seen.get(k)).find(Boolean);
+    if (earlier) item.dup = `Same ${keys.some(k => k.includes('|doi:') && seen.get(k) === earlier) ? 'DOI' : 'title'} as reference [${earlier.ref.index}]`;
+    keys.forEach(k => seen.has(k) || seen.set(k, item));
+  });
+}
+
+/* ══ IN-TEXT CITATIONS ══ */
+function citedNumbers(text) {
+  const out = [];
+  const flat = text.replace(/\[(\d{1,3})\]\s*[-–—]\s*\[(\d{1,3})\]/g, '[$1-$2]');
+  for (const m of flat.matchAll(/\[(\s*\d{1,3}(?:\s*[-–—,;]\s*\d{1,3})*\s*)\]/g)) {
+    m[1].split(/[,;]/).forEach(part => {
+      const [a, b] = part.split(/[-–—]/).map(Number);
+      if (b && b >= a && b - a <= 60) { for (let n = a; n <= b; n++) out.push(n); }
+      else if (a) out.push(a);
+    });
+  }
+  return out;
+}
+
+/* Adds the citing sentences to each reference and returns what does not line up. */
+function analyseCitations(fullText, refs) {
+  const lines = normalizePDFText(fullText).split('\n');
+  let heading = -1;
+  lines.forEach((l, i) => { if (isReferenceHeading(l)) heading = i; });
+  if (heading < 1) return null;
+  const body = lines.slice(0, heading).join(' ').replace(/\s+/g, ' ');
+  const numbers = refs.map(r => Number(r.index)).filter(Boolean);
+  const cited = new Set(citedNumbers(body));
+  if (!numbers.length || numbers.filter(n => cited.has(n)).length < Math.max(1, numbers.length * 0.3)) return null;
+  const sentences = body.split(/(?<=[.!?])\s+(?=[\p{Lu}\[(])/u);
+  sentences.forEach(s => {
+    new Set(citedNumbers(s)).forEach(n => {
+      const ref = refs.find(r => Number(r.index) === n);
+      if (!ref) return;
+      ref.contexts = ref.contexts || [];
+      if (ref.contexts.length < 5) ref.contexts.push(s.length > 600 ? s.slice(0, 600) + '…' : s);
+    });
+  });
+  const max = Math.max(...numbers);
+  return {
+    uncited: numbers.filter(n => !cited.has(n)),
+    missing: [...cited].filter(n => !numbers.includes(n) && n <= max + 25).sort((a, b) => a - b)
+  };
+}
+
+function claimPrompt(i) {
+  const { ref, result } = allResults[i];
+  return `Does the cited work support the way it is cited? Use only the abstract below, and say if it is not enough to decide.
+
+Reference: ${ref.raw}
+
+Sentences that cite it:
+${ref.contexts.map(s => '- ' + s).join('\n')}
+
+Abstract of the matched record:
+${result.record?.abstract || '(not available)'}`;
+}
+const copyPrompt = (i, b) => copyText(claimPrompt(i), b);
+
+/* ══ EXTRA PARTS OF A RESULT CARD ══ */
+function extrasHTML(i) {
+  const item = allResults[i];
+  if (!item) return '';
+  const { ref, result: r, dup } = item;
+  if (r.status === 'checking') return '';
+  const rec = r.record, parts = [];
+  if (dup) parts.push(`<div class="note note-warn">⧉ Possible duplicate: ${esc(dup)}.</div>`);
+  if (r.published) parts.push(`<div class="note">A published version appears to exist: ${esc(r.published.venue)}${r.published.year ? ', ' + esc(r.published.year) : ''}. <a href="${esc('https://doi.org/' + r.published.doi)}" target="_blank" rel="noopener">${esc(r.published.doi)}</a></div>`);
+  if (rec && r.checks && r.checks.title >= 0.85) {
+    const wrong = detailRows(r).filter(x => x[3][0] === 'bad').map(x => x[0].toLowerCase());
+    if (wrong.length) parts.push(`<div class="note note-warn">Also check the ${wrong.join(' and ')}.</div>`);
+    const needsFix = r.status === 'uncertain' || wrong.length;
+    parts.push(`<details class="ev-wrap"${needsFix ? ' open' : ''}><summary>${needsFix ? 'Suggested correction' : 'Formatted reference'}</summary>
+      <div class="suggest">${esc(formatReference(rec))}</div>
+      <button class="btn-ghost" onclick="copySuggestion(${i}, this)">Copy reference</button>
+      <button class="btn-ghost" onclick="copyBib(${i}, this)">Copy BibTeX</button>
+      <div class="fine">Built from database metadata. Check it against the publisher's page and your citation style.</div></details>`);
+  }
+  if (ref.contexts?.length) {
+    parts.push(`<details class="ev-wrap"><summary>Review how it is cited (${ref.contexts.length})</summary>
+      <ul class="contexts">${ref.contexts.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+      <div class="abstract"><b>Abstract of the matched record:</b> ${rec?.abstract && r.status !== 'not-found' ? esc(rec.abstract) : 'Not available.'}</div>
+      ${relevanceBlock(i)}
+      <button class="btn-ghost" onclick="copyPrompt(${i}, this)">Copy prompt for an AI assistant</button>
+      <div class="fine">RefCheck does not judge the claim. Pasting the prompt elsewhere shares those sentences with that service.</div></details>`);
+  }
+  return parts.join('');
+}
+
+/* ══ OVERVIEW: duplicates, citations, files ══ */
+function updateInsights() {
+  const box = document.getElementById('insights');
+  const lines = [];
+  const dups = allResults.filter(r => r.dup).length;
+  if (dups) lines.push(`⧉ ${dups} possible ${dups === 1 ? 'duplicate' : 'duplicates'}`);
+  runInfo.cites.forEach(c => {
+    const name = runInfo.cites.length > 1 || runInfo.files.length > 1 ? c.file + ': ' : '';
+    if (!c.report) lines.push(`${name}In-text citation check skipped (needs numbered citations such as [1]).`);
+    else if (!c.report.uncited.length && !c.report.missing.length) lines.push(`${name}Every numbered reference is cited, and no citation number is missing from the list.`);
+    else {
+      if (c.report.uncited.length) lines.push(`${name}Listed but no citation found: [${c.report.uncited.join('], [')}]`);
+      if (c.report.missing.length) lines.push(`${name}Cited but not in the extracted list: [${c.report.missing.join('], [')}]`);
+    }
+  });
+  runInfo.errors.forEach(e => lines.push(e));
+  let html = lines.map(l => `<div>${esc(l)}</div>`).join('');
+  if (runInfo.files.length > 1) {
+    html += `<table class="files"><thead><tr><th>File</th><th>Refs</th><th>Verified</th><th>Review</th><th>Not found</th><th>Unchecked</th></tr></thead><tbody>${runInfo.files.map(f => {
+      const own = allResults.filter(r => r.ref.file === f);
+      const n = s => own.filter(r => r.result.status === s).length;
+      return `<tr><td>${esc(f)}</td><td>${own.length}</td><td>${n('verified')}</td><td>${n('uncertain')}</td><td>${n('not-found')}</td><td>${n('unchecked')}</td></tr>`;
+    }).join('')}</tbody></table>`;
+  }
+  box.innerHTML = html;
+  document.getElementById('btnView').hidden = !runInfo.pdfs.length || running;
+}
+
+/* ══ HIGHLIGHTED PDF VIEW ══ */
+const squash = s => fold(repairAccents(s)).replace(/[^\p{L}\p{N}]/gu, '');
+
+async function showPdfView(which = 0) {
+  const view = document.getElementById('pdfView');
+  const pick = runInfo.pdfs[which];
+  view.hidden = false;
+  view.innerHTML = `<div class="view-bar"><b>References in the PDF</b>
+    ${runInfo.pdfs.length > 1 ? `<select onchange="showPdfView(Number(this.value))">${runInfo.pdfs.map((p, k) => `<option value="${k}"${k === which ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>` : ''}
+    <button class="btn-ghost" onclick="document.getElementById('pdfView').hidden = true">Close</button></div>
+    <div class="fine" id="viewNote">Rendering…</div>`;
+  view.scrollIntoView({ behavior: 'smooth' });
+  const token = view.dataset.token = String(Math.random());
+  try {
+    const pdf = await pdfjsLib.getDocument({ data: await pick.file.arrayBuffer() }).promise;
+    const pages = [];
+    let all = '';
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n);
+      const items = (await page.getTextContent()).items.map(it => {
+        const start = all.length;
+        all += squash(it.str || '');
+        return { it, start, end: all.length };
+      }).filter(x => x.end > x.start);
+      pages.push({ page, items });
+    }
+    const spans = [];
+    allResults.forEach(({ ref, result }, i) => {
+      if (ref.file !== pick.name) return;
+      const whole = squash(ref.raw);
+      const from = all.lastIndexOf(whole.slice(0, 28));
+      if (whole.length < 10 || from < 0) return;
+      const tail = all.indexOf(whole.slice(-18), from);
+      const to = tail >= 0 && tail - from < whole.length * 1.6 ? tail + 18 : from + Math.min(whole.length, 28);
+      spans.push({ i, from, to, status: result.status });
+    });
+    const total = allResults.filter(r => r.ref.file === pick.name).length;
+    if (view.dataset.token !== token) return;
+    document.getElementById('viewNote').textContent = `${spans.length} of ${total} references located. Select a highlight to open its result.`;
+    for (const { page, items } of pages) {
+      const marks = items.flatMap(x => {
+        const s = spans.find(s => x.start < s.to && x.end > s.from);
+        return s ? [{ ...x, s }] : [];
+      });
+      if (!marks.length) continue;
+      const vp = page.getViewport({ scale: 1.5 });
+      const wrap = document.createElement('div');
+      wrap.className = 'view-page';
+      const canvas = document.createElement('canvas');
+      canvas.width = vp.width; canvas.height = vp.height;
+      wrap.appendChild(canvas);
+      view.appendChild(wrap);
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      marks.forEach(({ it, s }) => {
+        const t = pdfjsLib.Util.transform(vp.transform, it.transform);
+        const h = Math.hypot(t[2], t[3]);
+        const mark = document.createElement('button');
+        mark.className = 'mark mark-' + s.status;
+        mark.title = `[${allResults[s.i].ref.index}] ${LABELS[s.status]}`;
+        mark.setAttribute('aria-label', mark.title);
+        Object.assign(mark.style, { left: t[4] / vp.width * 100 + '%', top: (t[5] - h) / vp.height * 100 + '%',
+          width: it.width * vp.scale / vp.width * 100 + '%', height: h * 1.2 / vp.height * 100 + '%' });
+        mark.onclick = () => jumpTo(s.i);
+        wrap.appendChild(mark);
+      });
+    }
+  } catch (e) {
+    document.getElementById('viewNote').textContent = 'Could not render this PDF: ' + e.message;
+  }
+}
+
+/* ══ FILE INPUTS (one or many) ══ */
+let selectedFiles = [], bibFiles = [];
+function chooseFiles(kind, list) {
+  const ext = kind === 'pdf' ? /\.pdf$/i : /\.bib$/i;
+  const files = [...list].filter(f => ext.test(f.name)).slice(0, 10);
+  if (!files.length) return;
+  if (kind === 'pdf') selectedFiles = files; else bibFiles = files;
+  const chip = document.getElementById(kind === 'pdf' ? 'fileName' : 'bibName');
+  chip.textContent = files.map(f => f.name).join(', ');
+  chip.style.display = 'inline-block';
+  document.getElementById(kind === 'pdf' ? 'btnPDF' : 'btnBib').disabled = running;
+}
+function wireDrop(id, kind) {
+  const zone = document.getElementById(id);
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragging'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragging'));
+  zone.addEventListener('drop', e => { e.preventDefault(); zone.classList.remove('dragging'); chooseFiles(kind, e.dataTransfer.files); });
+}
+wireDrop('dropZone', 'pdf');
+wireDrop('bibZone', 'bib');
+
+/* Two files with the same name are kept apart. */
+function uniqueName(name, used) {
+  let n = name, k = 2;
+  while (used.includes(n)) n = `${name} (${k++})`;
+  used.push(n);
+  return n;
+}
+
+async function startPDFVerification() {
+  if (!selectedFiles.length || running) return;
+  const info = { files: [], pdfs: [], cites: [], errors: [] }, refs = [], used = [];
+  setBusy(true);
+  for (const file of selectedFiles) {
+    const name = uniqueName(file.name, used);
+    setProgress(0, 1, `Reading ${name}…`);
+    try {
+      let text = await extractPDFText(file), scanned = false;
+      const pageCount = (await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise).numPages;
+      if (looksScanned(text, pageCount)) {
+        scanned = true;
+        text = await ocrPdf(file, note => setProgress(0, 1, `${name}: ${note}`));
+        info.errors.push(`${name}: scanned pages were read with text recognition. Check the extracted references for misread characters.`);
+      }
+      const own = parseReferencesFromText(text);
+      if (!own.length) { info.errors.push(`${name}: no reference list was detected.`); continue; }
+      own.forEach(r => r.file = name);
+      info.files.push(name);
+      if (!scanned) {
+        info.cites.push({ file: name, report: analyseCitations(text, own) });
+        info.pdfs.push({ name, file });
+      }
+      refs.push(...own);
+    } catch (e) { info.errors.push(`${name}: could not be read (${e.message}).`); }
+  }
+  setBusy(false);
+  if (!refs.length) { document.getElementById('progressWrap').classList.remove('visible'); alert(info.errors.join('\n') || 'No reference list was detected.'); return; }
+  await runVerification(refs, info);
+}
+
+async function startBibVerification() {
+  if (!bibFiles.length || running) return;
+  const info = { files: [], pdfs: [], cites: [], errors: [] }, refs = [], used = [];
+  for (const file of bibFiles) {
+    const name = uniqueName(file.name, used);
+    const own = parseBibtex(await file.text()).map((e, k) => bibToRef(e, k + 1)).filter(r => r.title || /doi:|arXiv:/.test(r.raw)).slice(0, 250);
+    if (!own.length) { info.errors.push(`${name}: no entries with a title or identifier.`); continue; }
+    own.forEach(r => r.file = name);
+    info.files.push(name);
+    refs.push(...own);
+  }
+  if (!refs.length) { alert(info.errors.join('\n')); return; }
+  await runVerification(refs, info);
+}
 </script>
+<script src="insights.js"></script>
 </body>
 </html>
