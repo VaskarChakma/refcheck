@@ -1,180 +1,197 @@
-# RefCheck
+<div align="center">
 
-### Does your citation actually exist?
+<img src="assets/banner.svg" alt="RefCheck: does your citation actually exist?" width="100%">
 
-RefCheck is a lightweight browser based citation verification tool that helps researchers, students, reviewers, and editors quickly check whether references are real.
+<br>
 
-Simply upload a PDF, paste a list of references, or enter a DOI. RefCheck searches multiple scholarly databases in real time and tells you whether each citation can be verified.
+**Catch missing, altered and hallucinated references before you submit.**
+Check a whole bibliography in your browser, and see exactly *why* each reference passed or failed.
 
-The goal is simple.
+<br>
 
-Help people catch missing, hallucinated, or incorrect references before submitting or publishing a paper.
+[![Open the app](https://img.shields.io/badge/Open%20the%20app-1B6B61?style=for-the-badge)](https://cvaskar.github.io/citationcheck.github.io/)
+&nbsp;
+![No backend](https://img.shields.io/badge/backend-none-2E8B57?style=for-the-badge)
+&nbsp;
+![No account](https://img.shields.io/badge/account-not%20needed-4EA8DE?style=for-the-badge)
+&nbsp;
+[![MIT](https://img.shields.io/badge/license-MIT-D39B2A?style=for-the-badge)](LICENSE)
 
-Everything runs inside your browser and no files are stored anywhere.
+<sub>Plain HTML, CSS and JavaScript · runs on GitHub Pages · free scholarly APIs</sub>
 
-## Why I built this
+</div>
 
-AI writing tools have made academic writing much faster, but they have also introduced a new problem.
+---
 
-Hallucinated citations.
+## At a glance
 
-It is surprisingly easy for language models to generate references that look completely legitimate but do not actually exist.
+> Drop in a PDF, a `.bib` file or pasted references. RefCheck looks each one up in open scholarly databases and puts **your citation next to the database record**, field by field.
 
-Manually checking dozens or hundreds of citations is time consuming and frustrating.
+| | |
+|:--|:--|
+| **Evidence, not just a verdict** | Title, first author, year, DOI, co-authors, venue, volume and pages, each marked match or mismatch |
+| **Citation galaxy** | An interactive network of your references, clustered by topic, with problem papers glowing red |
+| **Retraction alerts** | Warns when the databases mark a work as retracted or under an expression of concern |
+| **Fix suggestions** | A corrected reference and BibTeX entry to copy, built from database metadata |
+| **Private by design** | PDFs are read in your browser and never uploaded |
 
-RefCheck automates that process.
+---
 
-Instead of opening multiple websites and searching one paper at a time, you can verify an entire reference list in a single place.
+## How a reference is judged
 
-## Features
+| Verdict | Meaning |
+|:--|:--|
+| **Verified** | A record matches on title, with no conflicting author or year |
+| **Needs review** | Something is off: a partial title match, a different author or year, or a DOI that points to another paper |
+| **Not found** | No matching record in the databases that answered |
+| **Couldn't check** | The databases did not answer, so nothing was judged. Retry in a minute |
 
-✅ Upload a PDF and automatically extract references
+> [!IMPORTANT]
+> A verdict is a lead to check, not proof. A paper missing from these databases is not necessarily fake, and a match does not prove a paper supports the claim it is cited for.
 
-✅ Paste references in multiple citation styles
-
-✅ Verify citations using multiple scholarly databases
-
-✅ See which details match, with a one-glance integrity overview
-
-✅ Try a built-in example
-
-✅ Flag retracted works that the databases mark
-
-✅ See publication year and publisher charts
-
-✅ Download a report card image
-
-✅ Light and dark themes
-
-✅ Live view of database checks
-
-✅ Citation galaxy: the network among your references, with clusters
-
-✅ Timeline, health profile, world map of institutions, and frequently cited works you did not list
-
-✅ Optional on-device relevance score (topic similarity, not proof of support)
-
-✅ Text recognition for scanned PDFs
-
-✅ Installable as an app
-
-✅ Check BibTeX files and export an annotated copy
-
-✅ Suggested corrections with one-click reference or BibTeX copy
-
-✅ Compare co-authors, venue, volume and pages
-
-✅ DBLP and DataCite as extra sources
-
-✅ Find duplicate references
-
-✅ Compare numbered in-text citations with the reference list
-
-✅ Point arXiv preprints to a published version, and link free full text
-
-✅ View references highlighted on the PDF pages
-
-✅ Check several files at once
-
-✅ Review citing sentences beside the abstract (you judge the claim)
-
-✅ Detect potentially hallucinated references
-
-✅ Support DOI and paper URL lookups
-
-✅ Export reports as CSV or JSON
-
-✅ Work entirely in the browser
-
-✅ Require no account and no signup
+---
 
 ## How it works
 
-### Extract references
+```mermaid
+flowchart LR
+    A["PDF · .bib · pasted text · DOI"] --> B["Extract references<br/>(PDF.js, or OCR for scans)"]
+    B --> C{"Look up by<br/>identifier and title"}
+    C --> D["CrossRef"]
+    C --> E["Semantic Scholar"]
+    C --> F["OpenAlex"]
+    D & E & F --> G{"Verified?"}
+    G -- "no" --> H["DBLP · DataCite"]
+    G -- "yes" --> I["Compare field by field"]
+    H --> I
+    I --> J["Verdict + evidence"]
+    J --> K["Explore · Export"]
+```
 
-If you upload a PDF, PDF.js reads the document directly in your browser.
+---
 
-RefCheck locates the references section and separates individual citations.
+## Features
 
-### Search multiple databases
+<details open>
+<summary><b>Checking</b></summary>
 
-Each reference is searched against CrossRef, Semantic Scholar, and OpenAlex. DBLP and DataCite are asked when those three cannot verify it.
+<br>
 
-### Compare metadata
+| Feature | What it does |
+|:--|:--|
+| Many inputs | PDF (several at once), BibTeX, pasted references, DOI or paper URL |
+| Scanned PDFs | Text recognition runs in the browser when a PDF has no text layer |
+| Name-aware matching | Handles accents (Léost), particles (van der Berg), double surnames, family-name-first order, suffixes, organisations and non-Latin scripts |
+| Extra sources | DBLP and DataCite are asked when the main three cannot verify a reference |
+| Duplicates | Flags the same DOI or title listed twice |
+| In-text citations | Finds references never cited and citation numbers missing from the list |
+| Preprints | Points an arXiv reference to its published version when one exists |
 
-RefCheck compares the title, first author, publication year and DOI with the closest database record, and shows the comparison field by field.
+</details>
 
-### Generate a report
+<details open>
+<summary><b>Exploring</b></summary>
 
-Each reference is marked as Verified, Needs review, Not found, or Couldn't check (the databases did not answer). A verdict is a lead to check, not proof.
+<br>
+
+| View | What you see |
+|:--|:--|
+| **Live scan** | Dots flow from each database to each reference as it is checked |
+| **Citation galaxy** | Who cites whom within your list, clustered by topic. Drag stars, select one to open its result, save as an image |
+| **Timeline** | Play the cited literature year by year |
+| **Health profile** | Verified share, recency, venue variety, open access and self-citation |
+| **World map** | Countries of the cited authors' institutions |
+| **Missing papers** | Works several of your references cite that are not in your list |
+| **PDF view** | Each reference highlighted on the original page, coloured by verdict |
+
+</details>
+
+<details open>
+<summary><b>Acting on the results</b></summary>
+
+<br>
+
+| Feature | What it does |
+|:--|:--|
+| Suggested corrections | Formatted reference and BibTeX, one click to copy |
+| Annotated BibTeX export | Adds missing DOI, journal, volume or pages to verified entries and comments on problems. Nothing you wrote is overwritten |
+| Review how it is cited | Shows the citing sentences beside the abstract, with a copyable prompt. You judge the claim |
+| On-device relevance score | Optional topic-similarity check using a small model in your browser. It cannot tell whether a paper supports a claim |
+| Report card | Download a summary image |
+| Exports | CSV, JSON and BibTeX |
+| Free full text | Links to open-access copies when the databases know one |
+
+</details>
+
+<details>
+<summary><b>Experience</b></summary>
+
+<br>
+
+Light and dark themes · installable as an app · opens offline (lookups still need internet) · works on phones · reduced-motion friendly
+
+</details>
+
+---
 
 ## Privacy
 
-Privacy was a priority from the beginning.
+| | |
+|:--|:--|
+| **Stays in your browser** | The PDF itself, text recognition, the relevance model and all charts |
+| **Sent to the databases** | Reference text and identifiers, to CrossRef, Semantic Scholar, OpenAlex, DBLP and DataCite, so they can be searched |
+| **Downloaded when needed** | PDF.js, Tesseract.js, TopoJSON and the relevance model, from public CDNs, only when a feature uses them |
+| **Never** | Accounts, tracking, or storage of your documents |
 
-Your files are never uploaded to a server. Reference text is sent to CrossRef, Semantic Scholar, OpenAlex, DBLP and DataCite so it can be searched.
+---
 
-PDF processing happens entirely inside your browser.
+## Run it
 
-No accounts are required.
+**Online:** open the [live app](https://cvaskar.github.io/citationcheck.github.io/).
 
-No personal data is collected.
-
-No documents are stored.
-
-## Technologies used
-
-HTML
-
-CSS
-
-Vanilla JavaScript
-
-PDF.js
-
-Tesseract.js, Transformers.js and TopoJSON (loaded only when needed)
-
-CrossRef API
-
-Semantic Scholar API
-
-OpenAlex API
-
-No backend is required.
-
-The project can be deployed directly on GitHub Pages.
-
-## Who this is for
-
-Researchers
-
-Graduate students
-
-PhD candidates
-
-Peer reviewers
-
-Journal editors
-
-Conference organizers
-
-Academic institutions
-
-Anyone who wants to verify citations quickly
-
-## Running locally
-
-Clone the repository.
+**Locally:**
 
 ```bash
 git clone https://github.com/cvaskar/citationcheck.github.io.git
-
+cd citationcheck.github.io
+python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-Open index.html in your browser. Keep insights.js, sw.js, manifest.webmanifest and the two icons in the same folder. Installing as an app works only on a hosted (https) copy.
+Opening `index.html` directly also works for checking. Installing as an app and the offline copy need a served `http://localhost` or `https` address. Keep the other files (`insights.js`, `sw.js`, `manifest.webmanifest`, the icons) next to `index.html`.
 
-No installation is required.
+**Deploy your own:** fork the repo and turn on GitHub Pages. Before you do, set your own contact email in `CONTACT_EMAIL` inside `index.html`. It is sent to CrossRef and OpenAlex so they can reach you if your traffic causes problems.
 
-## License
+---
 
-This project is available under the MIT License.
+## What is in the repo
+
+| File | Purpose |
+|:--|:--|
+| `index.html` | The app: input, matching, verdicts, results |
+| `insights.js` | Galaxy, live scan, timeline, health profile, map, missing papers, relevance, OCR, install |
+| `sw.js`, `manifest.webmanifest`, `icon-*.png` | Offline copy and installable app |
+| `assets/banner.svg` | The banner above |
+| `.github/workflows/` | GitHub Pages deployment |
+
+---
+
+## Honest limits
+
+- Databases miss things: very new papers, books, theses, reports and non-English work are often absent.
+- PDF extraction is imperfect, especially with two-column layouts and scans. Check the extracted text when a result surprises you.
+- Public APIs have rate limits, so a long list can be slow and some references may come back as **Couldn't check**.
+- Author matching covers many name styles, but different romanisations of one name can still be flagged for review.
+
+---
+
+## Built on
+
+[CrossRef](https://www.crossref.org/) · [Semantic Scholar](https://www.semanticscholar.org/) · [OpenAlex](https://openalex.org/) · [DBLP](https://dblp.org/) · [DataCite](https://datacite.org/) · [PDF.js](https://mozilla.github.io/pdf.js/) · [Tesseract.js](https://tesseract.projectnaptha.com/) · [Transformers.js](https://huggingface.co/docs/transformers.js) · [TopoJSON](https://github.com/topojson/topojson)
+
+<div align="center">
+
+<br>
+
+**MIT licensed** · made for researchers, reviewers and editors who would rather check than hope
+
+</div>
