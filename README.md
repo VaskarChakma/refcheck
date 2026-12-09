@@ -9,7 +9,7 @@ Check a whole bibliography in your browser, and see exactly *why* each reference
 
 <br>
 
-[![Open the app](https://img.shields.io/badge/Open%20the%20app-1B6B61?style=for-the-badge)](https://cvaskar.github.io/citationcheck.github.io/)
+[![Open the app](https://img.shields.io/badge/Open%20the%20app-1B6B61?style=for-the-badge)](https://vaskarchakma.github.io/refcheck/)
 &nbsp;
 ![No backend](https://img.shields.io/badge/backend-none-2E8B57?style=for-the-badge)
 &nbsp;
@@ -147,21 +147,7 @@ Light and dark themes · installable as an app · opens offline (lookups still n
 
 ## Run it
 
-**Online:** open the [live app](https://cvaskar.github.io/citationcheck.github.io/).
-
-**Locally:**
-
-```bash
-git clone https://github.com/cvaskar/citationcheck.github.io.git
-cd citationcheck.github.io
-python3 -m http.server 8000   # then open http://localhost:8000
-```
-
-Opening `index.html` directly also works for checking. Installing as an app and the offline copy need a served `http://localhost` or `https` address. Keep the other files (`insights.js`, `sw.js`, `manifest.webmanifest`, the icons) next to `index.html`.
-
-**Deploy your own:** fork the repo and turn on GitHub Pages. Before you do, set your own contact email in `CONTACT_EMAIL` inside `index.html`. It is sent to CrossRef and OpenAlex so they can reach you if your traffic causes problems.
-
----
+**Online:** open the [live app](https://vaskarchakma.github.io/refcheck/).
 
 ## What is in the repo
 
