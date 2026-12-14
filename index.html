@@ -6,7 +6,7 @@
 <title>RefCheck - Citation Integrity Verifier</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,7 +53,7 @@ body {
 
 /* Sitka Banner stack for display text */
 .display {
-  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Palatino, 'Georgia', serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 }
 
 /* NAV */
@@ -72,7 +72,7 @@ nav {
 }
 
 .logo {
-  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   font-size: 1.6rem;
   font-weight: 600;
   color: var(--ink);
@@ -122,7 +122,7 @@ nav {
   margin-bottom: 1.5rem;
 }
 .hero h1 {
-  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   font-size: clamp(2.6rem, 5vw, 4rem);
   font-weight: 600;
   line-height: 1.1;
@@ -235,7 +235,7 @@ nav {
 }
 .upload-icon { font-size: 2.2rem; display: block; margin-bottom: 0.75rem; }
 .upload-zone h3 {
-  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--ink);
@@ -336,7 +336,7 @@ textarea::placeholder { color: var(--ink-light); opacity: 0.55; }
 .overview-body { flex: 1; min-width: 0; }
 .ring { width: 136px; height: 136px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
 .ring-hole { width: 102px; height: 102px; border-radius: 50%; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.ring-hole span { font: 600 1.9rem/1 'Sitka Banner', 'Cormorant Garamond', Georgia, serif; }
+.ring-hole span { font: 600 1.9rem/1 'Space Grotesk', 'Inter', system-ui, sans-serif; }
 .ring-hole small { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-light); }
 .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.6rem 0 0.8rem; font-size: 0.78rem; color: var(--ink-mid); }
 .leg { display: inline-flex; align-items: center; gap: 0.35rem; }
@@ -366,7 +366,7 @@ button.sq:hover { filter: brightness(1.12); }
   margin-bottom: 1rem;
 }
 .results-heading {
-  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   font-size: 1.3rem;
   font-weight: 600;
   color: var(--ink);
@@ -540,7 +540,7 @@ button.sq:hover { filter: brightness(1.12); }
   margin: 3rem 0;
 }
 .section-label {
-  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   font-size: 1.2rem;
   font-weight: 600;
   color: var(--ink);
@@ -567,7 +567,7 @@ button.sq:hover { filter: brightness(1.12); }
   margin-bottom: 0.4rem;
 }
 .how-card h4 {
-  font-family: 'Sitka Banner', 'Sitka', 'Cormorant Garamond', Palatino, Georgia, serif;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
@@ -704,26 +704,100 @@ footer a:hover { text-decoration: underline; }
 .rel { font-size: 0.75rem; margin-top: 0.3rem; }
 .rel-high { color: var(--green); } .rel-mid { color: var(--amber); } .rel-low { color: var(--red); }
 </style>
+<style id="aurora">
+/* CALM THEME: one accent, neutral surfaces */
+:root {
+  --ash:#F6F7F9; --ash-mid:#ECEEF2; --ash-dark:#DDE0E7; --white:#fff; --surface:#FFFFFF;
+  --ink:#14171F; --ink-mid:#394150; --ink-light:#667085; --gray-text:#7B8494;
+  --teal:#3B54D9; --teal-fill:#3B54D9; --teal-mid:#2F44B8; --teal-light:#ECEFFE;
+  --green:#17794D; --green-bg:#EAF6F0; --green-border:#9CD3B7;
+  --amber:#9A5B05; --amber-bg:#FDF3E1; --amber-border:#E9C98A;
+  --red:#B42318; --red-bg:#FDEDEB; --red-border:#F1B0A9;
+  --border:#E3E6EC; --border-dark:#C9CED8;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05); --shadow-md:0 6px 20px rgba(16,24,40,.08);
+  --s-verified:#2E9E6B; --s-uncertain:#D9962B; --s-not-found:#D2483B; --s-unchecked:#8A93A3; --s-checking:#DDE0E7;
+}
+:root[data-theme="dark"] {
+  --ash:#0F1115; --ash-mid:#171A21; --ash-dark:#242833; --surface:#161920;
+  --ink:#EEF0F4; --ink-mid:#C7CCD6; --ink-light:#98A0AE; --gray-text:#8B93A1;
+  --teal:#8DA2FF; --teal-fill:#4A62E8; --teal-mid:#6A80F5; --teal-light:rgba(110,130,255,.12);
+  --green:#5FD3A0; --green-bg:rgba(46,158,107,.12); --green-border:rgba(95,211,160,.3);
+  --amber:#EDB75A; --amber-bg:rgba(217,150,43,.12); --amber-border:rgba(237,183,90,.3);
+  --red:#F28B82; --red-bg:rgba(210,72,59,.13); --red-border:rgba(242,139,130,.35);
+  --border:#272B35; --border-dark:#383D4A;
+  --shadow-sm:none; --shadow-md:0 8px 24px rgba(0,0,0,.35);
+  --s-verified:#4CC38A; --s-uncertain:#E5A640; --s-not-found:#E5604F; --s-unchecked:#8B93A1; --s-checking:#2A2F3B;
+}
+body { background:var(--ash); letter-spacing:-.003em; }
+nav { background:var(--surface); border-bottom:1px solid var(--border); box-shadow:none; }
+.logo { font-weight:700; letter-spacing:-.02em; display:flex; align-items:center; gap:.5rem; }
+.logo em { color:var(--teal); font-style:normal; }
+.logo-mark { width:18px; height:18px; border-radius:5px; background:var(--teal-fill); position:relative; }
+.logo-mark::after { content:''; position:absolute; inset:5px; border-radius:2px; background:var(--surface); }
+.nav-tagline { font-family:'JetBrains Mono',monospace; font-size:.66rem; letter-spacing:.12em; }
+.api-pill { background:transparent; border:1px solid var(--border); color:var(--ink-light); }
+.theme-btn { background:transparent; border:1px solid var(--border); color:var(--ink); }
+.theme-btn:hover { border-color:var(--border-dark); }
+
+.hero { background:transparent; border:none; padding:4rem 1.5rem 2.4rem; }
+.hero-eyebrow { font-family:'JetBrains Mono',monospace; font-weight:500; letter-spacing:.14em; color:var(--ink-light); margin-bottom:1.4rem; }
+.hero h1 { font-weight:700; letter-spacing:-.04em; line-height:1.05; font-size:clamp(2.5rem,5.6vw,4.2rem); max-width:800px; color:var(--ink); }
+.hero h1 em { font-style:normal; color:var(--teal); }
+.hero p { color:var(--ink-light); font-size:1.08rem; max-width:580px; }
+.btn-example { background:var(--teal-fill); color:#fff; border-radius:10px; padding:.8rem 1.8rem; box-shadow:none; transition:background .15s; }
+.btn-example:hover { background:var(--teal-mid); }
+.btn-example:disabled { background:var(--border-dark); }
+.example-hint { font-family:'JetBrains Mono',monospace; font-size:.7rem; }
+
+.tab-row { background:var(--surface); border:1px solid var(--border); border-radius:12px 12px 0 0; overflow:hidden; }
+.tab-btn { background:transparent; color:var(--ink-light); border-color:var(--border); font-weight:500; }
+.tab-btn i { font:500 .62rem 'JetBrains Mono',monospace; font-style:normal; opacity:.5; margin-right:.5rem; letter-spacing:.08em; }
+.tab-btn:hover:not(.active) { background:var(--ash-mid); color:var(--ink); }
+.tab-btn.active { background:var(--teal-fill); color:#fff; }
+.input-panel { background:var(--surface); border:1px solid var(--border); border-top:none; border-radius:0 0 12px 12px; box-shadow:var(--shadow-sm); }
+.upload-zone { background:var(--ash); border:1.5px dashed var(--border-dark); border-radius:10px; }
+.upload-zone:hover,.upload-zone.dragging { border-color:var(--teal); background:var(--teal-light); }
+.upload-icon { width:44px; height:44px; margin:0 auto .9rem; border-radius:12px; background:var(--teal-light); border:1px solid var(--border); position:relative; font-size:0; }
+.upload-icon::before { content:''; position:absolute; left:50%; top:calc(50% - 2px); width:10px; height:10px; border-left:2px solid var(--teal); border-top:2px solid var(--teal); transform:translate(-50%,-50%) rotate(45deg); }
+.upload-icon::after { content:''; position:absolute; left:50%; top:50%; width:2px; height:18px; margin:-9px 0 0 -1px; background:var(--teal); border-radius:2px; }
+.upload-zone h3 { font-weight:600; letter-spacing:-.02em; font-size:1.15rem; }
+textarea { background:var(--ash) !important; border:1px solid var(--border) !important; color:var(--ink) !important; border-radius:10px !important; font-family:'JetBrains Mono',monospace; }
+textarea:focus { outline:none; border-color:var(--teal) !important; box-shadow:0 0 0 3px var(--teal-light); }
+.notice { background:var(--teal-light); border:1px solid var(--border); color:var(--ink-mid); border-radius:10px; }
+.btn-verify { background:var(--teal-fill); border-radius:10px; padding:.9rem 2rem; box-shadow:none; }
+.btn-verify:hover { background:var(--teal-mid); }
+.btn-verify:disabled { background:var(--ash-dark); color:var(--gray-text); }
+.progress-track { background:var(--ash-dark); border-radius:99px; height:6px; }
+.progress-fill { background:var(--teal-fill); border-radius:99px; }
+
+.overview { background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow-sm); }
+.ring-hole span { font-weight:700; letter-spacing:-.04em; }
+.ref-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:none; }
+.ref-card:hover { border-color:var(--border-dark); box-shadow:var(--shadow-md); }
+.ref-card::before { width:3px; }
+.sq { border-radius:6px; }
+h1,h2,h3 { letter-spacing:-.025em; }
+</style>
 <script>
 (function () {
   let t = null;
   try { t = localStorage.getItem('refcheck-theme'); } catch {}
-  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  if (!t) t = 'dark';
   document.documentElement.dataset.theme = t;
 })();
 </script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1B6B61">
+<meta name="theme-color" content="#0F1115">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
 <nav>
-  <div class="logo">Ref<em>Check</em></div>
+  <div class="logo"><span class="logo-mark" aria-hidden="true"></span><span>Ref<em>Check</em></span></div>
   <div class="nav-right">
     <span class="nav-tagline">Citation Integrity Verifier</span>
     <button class="theme-btn" id="btnInstall" onclick="installApp()" hidden>Install app</button>
-    <button class="theme-btn" onclick="toggleTheme()" aria-label="Switch light or dark theme">◐ Theme</button>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Switch light or dark theme">Theme</button>
     <div class="nav-apis">
       <span class="api-pill">CrossRef</span>
       <span class="api-pill">Semantic Scholar</span>
@@ -738,7 +812,7 @@ footer a:hover { text-decoration: underline; }
   <div class="hero-eyebrow">Free · No account · Open source</div>
   <h1>Does your citation <em>actually</em> exist?</h1>
   <p>Check PDFs, BibTeX files or pasted references against open scholarly databases, and see exactly which details match.</p>
-  <button class="btn-example" onclick="runExample()">▶ Try an example</button>
+  <button class="btn-example" onclick="runExample()">Try an example</button>
   <div class="example-hint">Seven references: real, altered, invented and retracted</div>
 </div>
 
@@ -747,10 +821,10 @@ footer a:hover { text-decoration: underline; }
   <!-- INPUT PANEL -->
   <div style="margin-top: 2rem;">
     <div class="tab-row">
-      <button class="tab-btn active" data-tab="pdf" onclick="switchTab('pdf', this)">📄 Upload PDF</button>
-      <button class="tab-btn" data-tab="text" onclick="switchTab('text', this)">📋 Paste References</button>
-      <button class="tab-btn" data-tab="bib" onclick="switchTab('bib', this)">📚 BibTeX</button>
-      <button class="tab-btn" data-tab="url" onclick="switchTab('url', this)">🔗 DOI or URL</button>
+      <button class="tab-btn active" data-tab="pdf" onclick="switchTab('pdf', this)"><i>01</i>Upload PDF</button>
+      <button class="tab-btn" data-tab="text" onclick="switchTab('text', this)"><i>02</i>Paste references</button>
+      <button class="tab-btn" data-tab="bib" onclick="switchTab('bib', this)"><i>03</i>BibTeX</button>
+      <button class="tab-btn" data-tab="url" onclick="switchTab('url', this)"><i>04</i>DOI or URL</button>
     </div>
     <div class="input-panel">
 
@@ -758,7 +832,7 @@ footer a:hover { text-decoration: underline; }
       <div class="tab-panel active" id="tab-pdf">
         <div class="upload-zone" id="dropZone">
           <input type="file" accept=".pdf" id="pdfInput" multiple onchange="chooseFiles('pdf', this.files)">
-          <span class="upload-icon">📂</span>
+          <span class="upload-icon" aria-hidden="true"></span>
           <h3>Drop one or more PDFs here or click to browse</h3>
           <p>Manuscripts, preprints or published papers (up to 10 files)</p>
           <div class="file-chip" id="fileName"></div>
@@ -771,7 +845,7 @@ footer a:hover { text-decoration: underline; }
       <div class="tab-panel" id="tab-bib">
         <div class="upload-zone" id="bibZone">
           <input type="file" accept=".bib" id="bibInput" multiple onchange="chooseFiles('bib', this.files)">
-          <span class="upload-icon">📚</span>
+          <span class="upload-icon" aria-hidden="true"></span>
           <h3>Drop .bib files here or click to browse</h3>
           <p>Checks each entry directly, with no PDF extraction errors</p>
           <div class="file-chip" id="bibName"></div>
