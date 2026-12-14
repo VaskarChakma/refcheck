@@ -1066,9 +1066,18 @@ function layoutPDFPageText(items, pageWidth) {
   const mid = pageWidth / 2;
   const left = positioned.filter(it => it.x + it.w / 2 < mid - 12).length;
   const right = positioned.filter(it => it.x + it.w / 2 > mid + 12).length;
-  // A real two-column page has an empty vertical gutter; single-column text has words across the centre.
-  const crossing = positioned.filter(it => it.x < mid + 7 && it.x + it.w > mid - 7).length;
-  const hasColumns = left > 20 && right > 20 && crossing < positioned.length * 0.02;
+  // A two-column page has an empty vertical gutter near the centre: a run of x positions that
+  // (almost) no text crosses. Single-column text is covered at every x by some word on most lines.
+  const rows = new Set(positioned.map(it => Math.round(it.y / 4))).size;
+  const limit = Math.max(1, rows * 0.03);
+  let run = 0, bestRun = 0;
+  for (let x = Math.floor(pageWidth * 0.38); x <= Math.ceil(pageWidth * 0.62); x++) {
+    let c = 0;
+    for (const it of positioned) if (it.x <= x && it.x + it.w >= x) c++;
+    run = c <= limit ? run + 1 : 0;
+    if (run > bestRun) bestRun = run;
+  }
+  const hasColumns = left > 20 && right > 20 && bestRun >= 5;
 
   const groups = hasColumns
     ? [
