@@ -6,8 +6,9 @@
 <title>RefCheck - Citation Integrity Verifier</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -880,7 +881,7 @@ All major citation styles are supported: APA, MLA, IEEE, Vancouver, Chicago, and
 
       <!-- URL / DOI -->
       <div class="tab-panel" id="tab-url">
-        <textarea id="urlInput" rows="5" placeholder="Enter a DOI or paper URL, one per line:
+        <textarea id="urlInput" rows="5" placeholder="Enter a DOI, paper URL or any web link (news, report, blog), one per line:
 
 https://doi.org/10.1038/s41591-023-02448-8
 10.1145/3442188.3445922
@@ -997,7 +998,7 @@ RefCheck will retrieve that paper's own reference list via CrossRef and verify e
 </footer>
 
 <script>
-if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+document.addEventListener('DOMContentLoaded', () => { if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; });
 
 let allResults = [];
 let runInfo = { files: [], pdfs: [], cites: [], errors: [] };
@@ -1274,7 +1275,9 @@ const INITIALS = "(?:\\p{Lu}\\p{Ll}?\\.[\\s-]*){1,4}";
 const SURNAME_FIRST = new RegExp(`^${PREFIX}${WORD}(?:\\s+${PREFIX}${WORD}){0,2},\\s+${INITIALS}`, 'u');
 const AUTHOR_LEAD = new RegExp(`^(?:${INITIALS}\\s*${PREFIX}\\p{Lu}|${PREFIX}${WORD}(?:\\s+${WORD}){0,2},|${PREFIX}${WORD}(?:\\s+\\p{Lu}{1,3}\\b\\.?)+|\\p{Lo}+[,，、\\s])`, 'u');
 
+const WEB_URL_RE = /https?:\/\/(?!(?:dx\.)?doi\.org\/)[^\s<>"“”]{6,}/i;
 function looksLikeReference(raw) {
+  if (raw && raw.length >= 18 && /^https?:\/\/\S+$/i.test(raw.trim()) && !/doi\.org\//i.test(raw)) return true;   // a bare web link
   if (!raw || raw.length < 45) return false;
   if (looksLikeNonReferenceText(raw)) return false;
   return looksLikeBibliographyEntry(raw);
@@ -1295,6 +1298,8 @@ function looksLikeBibliographyEntry(raw) {
   const hasAuthorLead = AUTHOR_LEAD.test(text);
 
   if (hasIdentifier) return true;
+  // News, reports, blogs: no journal or pages, but a web address plus a year or an author lead
+  if (WEB_URL_RE.test(text) && (hasYear || hasAuthorLead || hasQuotedTitle)) return true;
   if (hasQuotedTitle && (hasVenue || hasYear)) return true;
   if (hasYear && hasAuthorLead && (hasPages || hasVolume || hasVenue)) return true;
   if (hasYear && hasPages && hasVenue) return true;
@@ -1497,7 +1502,16 @@ function extractMeta(raw, knownTitle) {
   if (bare) title = '';
   const authorText = Boolean(firstAuthor) || /^['’]?\p{L}/u.test(raw);
 
-  return { raw, title, year, doi, arxivId, pmid, firstAuthor, authorText, searchText, bare };
+  // A plain web address (news article, report, blog, dataset page...) that is not a DOI link
+  const urlM = raw.replace(/(https?:\/\/\S*[\/_=&?-])\s+(?=[\w.%~-][\w./%~?=&#-]*(?:\s|$))/g, '$1')
+    .match(/https?:\/\/(?!(?:dx\.)?doi\.org\/)(?!arxiv\.org\/abs\/)[^\s<>"“”]+/i);
+  const weburl = urlM ? urlM[0].replace(/[.,;:)\]}'’]+$/, '') : null;
+  const noUrl = noIds.replace(/\b(?:accessed|retrieved|available|online|url|at|from)\b:?/ig, ' ').replace(/\[[^\]]*\]/g, ' ');
+  const webBare = Boolean(weburl) && !doi && !arxivId && !pmid && !knownTitle &&
+    norm(noUrl).split(' ').filter(w => w.length > 1).length < 4;
+  if (webBare) title = '';
+
+  return { raw, title, year, doi, arxivId, pmid, firstAuthor, authorText, searchText, bare, weburl, webBare };
 }
 
 /* ── API CALLS ───────────────────────────────────────── */
@@ -1788,18 +1802,98 @@ async function addNotice(result, replies) {
   return result;
 }
 
+/* ── WEB LINKS (news, reports, blogs, anything without a DOI) ───────────
+   Browsers cannot read arbitrary pages (CORS), so RefCheck asks the Internet Archive:
+   is there a saved copy, and does that copy's page title match the reference? */
+const WEB_NAME = 'Web link';
+const pageTitleOf = html => {
+  const d = new DOMParser().parseFromString(html, 'text/html');
+  const pick = q => d.querySelector(q)?.getAttribute('content') || d.querySelector(q)?.textContent || '';
+  return [pick('meta[property="og:title"]'), pick('meta[name="twitter:title"]'), d.title, pick('h1')]
+    .map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+};
+const wordsOf = t => norm(t).split(' ').filter(w => w.length > 2);
+function webTitleScore(refTitle, pageTitles) {
+  const want = wordsOf(refTitle);
+  if (!want.length) return 0;
+  return Math.max(0, ...pageTitles.map(pt => {
+    const have = new Set(wordsOf(pt));
+    const contained = want.filter(w => have.has(w)).length / want.length;   // news sites add " - BBC News"
+    return Math.max(contained, simScore(refTitle, pt));
+  }));
+}
+async function checkWebLink(meta) {
+  const sourceRow = state => [{ name: WEB_NAME, state }];
+  const base = (status, reason, extra = {}) => ({ status, reason, meta, searchLinks: searchLinks(meta), url: meta.weburl, ...extra });
+  let target = meta.weburl.replace(/^http:\/\//i, 'https://');
+  // 1. Is there an archived copy?
+  let snap = null, archiveAsked = false;
+  try {
+    const r = await fetch('https://archive.org/wayback/available?url=' + encodeURIComponent(meta.weburl), { signal: AbortSignal.timeout(12000) });
+    if (r.ok) { archiveAsked = true; snap = (await r.json()).archived_snapshots?.closest || null; }
+  } catch {}
+  // 2. Read the archived page's title
+  let titles = [], snapUrl = '';
+  if (snap?.available && snap.url) {
+    snapUrl = snap.url.replace(/^http:/, 'https:');
+    try {
+      const raw = snapUrl.replace(/\/web\/(\d+)\//, '/web/$1id_/');
+      const r = await fetch(raw, { signal: AbortSignal.timeout(15000) });
+      if (r.ok) titles = pageTitleOf((await r.text()).slice(0, 400000));
+    } catch {}
+  }
+  // 3. Does the live address answer at all? (an opaque reply is enough: it proves a server is there)
+  let live = false;
+  try { await fetch(target, { mode: 'no-cors', signal: AbortSignal.timeout(8000) }); live = true; } catch {}
+  const found = titles[0] || '';
+  const common = { matchedTitle: found || undefined, sources: sourceRow(snap?.available || live ? 'hit' : archiveAsked ? 'miss' : 'error'), archiveUrl: snapUrl || undefined };
+  if (meta.webBare) {
+    if (found) return base('verified', 'The link has an archived copy. No title was given to compare, so only its existence was checked.', common);
+    if (snap?.available || live) return base('uncertain', 'The link exists, but its title could not be read to compare. Open it to check.', common);
+    return archiveAsked ? base('not-found', 'The link does not respond and the Internet Archive has no copy of it.', common)
+                        : base('unchecked', 'Could not reach the Internet Archive to check this link. Try again in a minute.', common);
+  }
+  if (titles.length) {
+    const sc = webTitleScore(meta.title, titles);
+    if (sc >= 0.7) return base('verified', '', { ...common, score: sc });
+    return base('uncertain', 'The link exists, but the page title differs from your reference. Compare them below.', { ...common, score: sc });
+  }
+  if (snap?.available) return base('uncertain', 'The link has an archived copy, but its title could not be read. Open it to check.', common);
+  if (live) return base('uncertain', 'The website answers, but the page cannot be read from a browser. Open the link to check it matches.', common);
+  return archiveAsked ? base('not-found', 'The link does not respond and the Internet Archive has no copy of it.', common)
+                      : base('unchecked', 'Could not reach the Internet Archive to check this link. Try again in a minute.', common);
+}
+const STATUS_RANK = { verified: 4, uncertain: 3, unchecked: 2, 'not-found': 1 };
+function mergeWeb(result, web) {
+  const better = (STATUS_RANK[web.status] || 0) > (STATUS_RANK[result.status] || 0);
+  const sources = [...(result.sources || []), ...(web.sources || [])];
+  if (!better) return { ...result, sources, reason: result.reason + (web.status === 'not-found' ? ' The web link in the reference also does not respond.' : '') };
+  return { ...web, sources, meta: result.meta, searchLinks: result.searchLinks };
+}
+
 async function verifyOne(ref, onSource) {
   const meta = extractMeta(ref.raw, ref.title);
   if (ref.year) meta.year = ref.year;
+  if (meta.webBare) {
+    onSource?.(WEB_NAME, 'miss');
+    const w = await checkWebLink(meta);
+    onSource?.(WEB_NAME, w.sources[0].state);
+    return w;
+  }
   if (!meta.bare && !meta.title) {
     return { status: 'uncertain', reason: 'Could not extract a title to search for.', meta, searchLinks: searchLinks(meta), sources: [] };
   }
-  const replies = await Promise.all(SOURCES.map(async s => {
+  const ask = async s => {
     const reply = await querySource(s, meta);
     const hit = reply.byId || reply.found.some(f => compare(meta, f).title >= 0.85);
     onSource?.(s, !reply.ok ? 'error' : hit ? 'hit' : 'miss');
     return reply;
-  }));
+  };
+  // Fast databases first; the slow, rate-limited one (Semantic Scholar) only when they cannot settle it.
+  const FAST = SOURCES.filter(s => s !== 'Semantic Scholar'), SLOW = SOURCES.filter(s => s === 'Semantic Scholar');
+  const replies = await Promise.all(FAST.map(ask));
+  if (decide(meta, replies).status === 'verified') SLOW.forEach(s => onSource?.(s, 'skip'));
+  else replies.push(...await Promise.all(SLOW.map(ask)));
   let result = decide(meta, replies);
   if (result.status !== 'verified') {
     const extra = await Promise.all(EXTRA_SOURCES.map(s => queryExtra(s, meta)));
@@ -1807,12 +1901,18 @@ async function verifyOne(ref, onSource) {
     result = decide(meta, replies);
     extra.forEach(x => onSource?.(x.source, !x.ok ? 'error' : x.byId || x.found.some(f => compare(meta, f).title >= 0.85) ? 'hit' : 'miss'));
   }
-  return addNotice(result, replies);
+  result = await addNotice(result, replies);
+  if (meta.weburl && result.status !== 'verified') {
+    const w = await checkWebLink(meta);
+    onSource?.(WEB_NAME, w.sources[0].state);
+    result = mergeWeb(result, w);
+  }
+  return result;
 }
 
 /* ── RENDER ──────────────────────────────────────────── */
 function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-const STATES = { hit: 'match', miss: 'no match', error: 'no answer' };
+const STATES = { hit: 'match', miss: 'no match', error: 'no answer', skip: 'not needed' };
 const NOTICES = { retracted: 'Retracted', concern: 'Expression of concern' };
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
 
@@ -1857,7 +1957,7 @@ function renderCard(ref, result, i) {
         ${result.doi ? `<span class="ref-doi">${link('https://doi.org/' + result.doi, 'DOI: ' + esc(result.doi))}</span>` : ''}
         ${result.publisher ? `<span class="ref-pub-badge">${esc(result.publisher)}</span>` : ''}
         ${link(result.url, 'Open record')}
-        ${link(result.record?.oaUrl, 'Free full text')}
+        ${link(result.record?.oaUrl, 'Free full text')}\n        ${link(result.archiveUrl, 'Archived copy')}
         ${st !== 'verified' ? link(result.searchLinks?.scholar, 'Google Scholar') + link(result.searchLinks?.google, 'Google Search') + link(result.searchLinks?.researchgate, 'ResearchGate') : ''}
       </div>
     </div>`;
@@ -1910,7 +2010,7 @@ async function checkItems(indexes) {
       const i = queue.shift();
       const { ref } = allResults[i];
       const onSource = (name, state) => {
-        scan.pulse(name, i, state);
+        if (state !== 'skip') scan.pulse(name, i, state);
         const chip = document.querySelector(`#rcard-${i} [data-src="${name}"]`);
         if (chip) { chip.className = 'src src-' + state; chip.textContent = `${name}: ${STATES[state]}`; }
       };
@@ -1922,7 +2022,7 @@ async function checkItems(indexes) {
       setProgress(++done, total, `Checked ${done} of ${total}`);
     }
   }
-  await Promise.all([worker(), worker(), worker()]);
+  await Promise.all([worker(), worker(), worker(), worker(), worker()]);
   document.getElementById('progressWrap').classList.remove('visible');
   running = false;
   setBusy(false);
@@ -2095,6 +2195,7 @@ async function startURLVerification() {
       const id = line.match(/abs\/(\d{4}\.\d{4,5})/)?.[1];
       if (id) { refs.push({ raw: `arXiv:${id}`, index: String(refs.length + 1) }); continue; }
     }
+    if (!doi && /^https?:\/\//i.test(line)) { refs.push({ raw: line, index: String(refs.length + 1) }); continue; }
     if (doi) {
       try {
         const r = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`);
