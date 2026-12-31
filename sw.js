@@ -1,6 +1,6 @@
 /* Keeps the app openable offline. Database lookups always go to the network. */
-const CACHE = 'refcheck-v1';
-const SHELL = ['./', 'index.html', 'insights.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'refcheck-v4';
+const SHELL = ['./', 'index.html', 'insights.js', 'ai.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(keys => Promise.all(keys.filter(k => k.startsWith('refcheck-') && k !== CACHE).map(k => caches.delete(k))))

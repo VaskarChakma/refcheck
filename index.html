@@ -4,10 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RefCheck - Citation Integrity Verifier</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,7 +41,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font);
   background: var(--ash);
   color: var(--ink);
   min-height: 100vh;
@@ -54,7 +50,7 @@ body {
 
 /* Sitka Banner stack for display text */
 .display {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-family: var(--font);
 }
 
 /* NAV */
@@ -73,7 +69,7 @@ nav {
 }
 
 .logo {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-family: var(--font);
   font-size: 1.6rem;
   font-weight: 600;
   color: var(--ink);
@@ -98,7 +94,7 @@ nav {
 }
 .api-pill {
   font-size: 0.65rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font);
   padding: 2px 8px;
   border-radius: 20px;
   background: var(--teal-light);
@@ -123,7 +119,7 @@ nav {
   margin-bottom: 1.5rem;
 }
 .hero h1 {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-family: var(--font);
   font-size: clamp(2.6rem, 5vw, 4rem);
   font-weight: 600;
   line-height: 1.1;
@@ -149,7 +145,7 @@ nav {
 /* EXAMPLE BUTTON */
 .btn-example {
   background: var(--teal-fill); color: var(--white); border: none; border-radius: 30px;
-  padding: 0.7rem 1.6rem; font: 600 0.9rem 'Inter', sans-serif; cursor: pointer;
+  padding: 0.7rem 1.6rem; font: 600 0.9rem var(--font); cursor: pointer;
 }
 .btn-example:hover { background: var(--teal-mid); }
 .btn-example:disabled { background: var(--border-dark); cursor: not-allowed; }
@@ -178,7 +174,7 @@ nav {
   border: none;
   border-right: 1px solid var(--border);
   padding: 0.9rem 1rem;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--ink-light);
@@ -236,7 +232,7 @@ nav {
 }
 .upload-icon { font-size: 2.2rem; display: block; margin-bottom: 0.75rem; }
 .upload-zone h3 {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-family: var(--font);
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--ink);
@@ -246,7 +242,7 @@ nav {
 .file-chip {
   display: none;
   margin-top: 0.9rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font);
   font-size: 0.75rem;
   color: var(--teal);
   background: var(--teal-light);
@@ -263,7 +259,7 @@ textarea {
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--ink);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font);
   font-size: 0.8rem;
   line-height: 1.75;
   padding: 1.1rem;
@@ -289,7 +285,7 @@ textarea::placeholder { color: var(--ink-light); opacity: 0.55; }
   color: var(--white);
   border: none;
   border-radius: 8px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
@@ -324,7 +320,7 @@ textarea::placeholder { color: var(--ink-light); opacity: 0.55; }
   width: 0%;
 }
 .progress-sub {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font);
   font-size: 0.7rem;
   color: var(--teal);
   margin-top: 0.45rem;
@@ -337,7 +333,7 @@ textarea::placeholder { color: var(--ink-light); opacity: 0.55; }
 .overview-body { flex: 1; min-width: 0; }
 .ring { width: 136px; height: 136px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
 .ring-hole { width: 102px; height: 102px; border-radius: 50%; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.ring-hole span { font: 600 1.9rem/1 'Space Grotesk', 'Inter', system-ui, sans-serif; }
+.ring-hole span { font: 600 1.9rem/1 var(--font); }
 .ring-hole small { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-light); }
 .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.6rem 0 0.8rem; font-size: 0.78rem; color: var(--ink-mid); }
 .leg { display: inline-flex; align-items: center; gap: 0.35rem; }
@@ -367,7 +363,7 @@ button.sq:hover { filter: brightness(1.12); }
   margin-bottom: 1rem;
 }
 .results-heading {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-family: var(--font);
   font-size: 1.3rem;
   font-weight: 600;
   color: var(--ink);
@@ -387,7 +383,7 @@ button.sq:hover { filter: brightness(1.12); }
   padding: 5px 12px;
   border-radius: 20px;
   cursor: pointer;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   transition: all 0.15s;
 }
 .filter-btn.active { background: var(--teal-fill); color: var(--white); border-color: var(--teal); }
@@ -401,7 +397,7 @@ button.sq:hover { filter: brightness(1.12); }
   padding: 5px 12px;
   border-radius: 6px;
   cursor: pointer;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   transition: all 0.15s;
 }
 .btn-ghost:hover { border-color: var(--teal-mid); color: var(--teal); }
@@ -437,7 +433,7 @@ button.sq:hover { filter: brightness(1.12); }
   gap: 0.75rem;
 }
 .ref-num {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font);
   font-size: 0.68rem;
   background: var(--ash);
   border: 1px solid var(--border);
@@ -488,12 +484,12 @@ button.sq:hover { filter: brightness(1.12); }
 .ref-doi a {
   color: var(--teal);
   text-decoration: none;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font);
   font-size: 0.7rem;
 }
 .ref-doi a:hover { text-decoration: underline; }
 .ref-source {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font);
   font-size: 0.65rem;
   color: var(--gray-text);
 }
@@ -541,7 +537,7 @@ button.sq:hover { filter: brightness(1.12); }
   margin: 3rem 0;
 }
 .section-label {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-family: var(--font);
   font-size: 1.2rem;
   font-weight: 600;
   color: var(--ink);
@@ -560,7 +556,7 @@ button.sq:hover { filter: brightness(1.12); }
   box-shadow: var(--shadow-sm);
 }
 .how-step {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font);
   font-size: 0.6rem;
   color: var(--teal);
   text-transform: uppercase;
@@ -568,7 +564,7 @@ button.sq:hover { filter: brightness(1.12); }
   margin-bottom: 0.4rem;
 }
 .how-card h4 {
-  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-family: var(--font);
   font-size: 1rem;
   font-weight: 600;
   margin-bottom: 0.35rem;
@@ -637,7 +633,7 @@ footer a:hover { text-decoration: underline; }
   --green: #7FD3A2; --green-bg: #172C20; --green-border: #2F5C43;
   --border: #34312C; --border-dark: #4A463F; --s-checking: #3A3732;
 }
-.theme-btn { background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font: 500 0.75rem 'Inter', sans-serif; cursor: pointer; }
+.theme-btn { background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font: 500 0.75rem var(--font); cursor: pointer; }
 
 /* PIPELINE, NOTICES, CHARTS */
 .src-pending { animation: shimmer 1.2s infinite; border-style: dashed; }
@@ -661,7 +657,7 @@ footer a:hover { text-decoration: underline; }
 .abstract { max-height: 11rem; overflow: auto; }
 .contexts { margin: 0.45rem 0 0 1.1rem; color: var(--ink-mid); }
 .fine { font-size: 0.7rem; color: var(--ink-light); margin-top: 0.3rem; }
-.ref-file { display: block; font: 0.65rem 'JetBrains Mono', monospace; color: var(--teal); }
+.ref-file { display: block; font: 0.65rem var(--font); color: var(--teal); }
 .insights { font-size: 0.78rem; color: var(--ink-mid); margin-bottom: 0.7rem; overflow-wrap: anywhere; }
 .files { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.72rem; }
 .files th, .files td { border-bottom: 1px solid var(--border); padding: 0.25rem 0.3rem; text-align: left; }
@@ -706,101 +702,131 @@ footer a:hover { text-decoration: underline; }
 .rel-high { color: var(--green); } .rel-mid { color: var(--amber); } .rel-low { color: var(--red); }
 </style>
 <style id="aurora">
-/* CALM THEME: one accent, neutral surfaces */
+/* OFFICE THEME: Calibri, navy, flat and dense */
+@font-face { font-family:'Carlito'; font-weight:400; font-style:normal; font-display:swap; src:local('Carlito'), url(assets/fonts/carlito-latin-ext-400.woff2) format('woff2'); unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:'Carlito'; font-weight:700; font-style:normal; font-display:swap; src:local('Carlito Bold'), url(assets/fonts/carlito-latin-ext-700.woff2) format('woff2'); unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family:'Carlito'; font-weight:400; font-style:normal; font-display:swap; src:local('Carlito'), url(assets/fonts/carlito-latin-400.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Carlito'; font-weight:700; font-style:normal; font-display:swap; src:local('Carlito Bold'), url(assets/fonts/carlito-latin-700.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 :root {
-  --ash:#F6F7F9; --ash-mid:#ECEEF2; --ash-dark:#DDE0E7; --white:#fff; --surface:#FFFFFF;
-  --ink:#14171F; --ink-mid:#394150; --ink-light:#667085; --gray-text:#7B8494;
-  --teal:#3B54D9; --teal-fill:#3B54D9; --teal-mid:#2F44B8; --teal-light:#ECEFFE;
-  --green:#17794D; --green-bg:#EAF6F0; --green-border:#9CD3B7;
-  --amber:#9A5B05; --amber-bg:#FDF3E1; --amber-border:#E9C98A;
-  --red:#B42318; --red-bg:#FDEDEB; --red-border:#F1B0A9;
-  --border:#E3E6EC; --border-dark:#C9CED8;
-  --shadow-sm:0 1px 2px rgba(16,24,40,.05); --shadow-md:0 6px 20px rgba(16,24,40,.08);
-  --s-verified:#2E9E6B; --s-uncertain:#D9962B; --s-not-found:#D2483B; --s-unchecked:#8A93A3; --s-checking:#DDE0E7;
+  --font:Calibri,'Carlito','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --ash:#F2F4F7; --ash-mid:#E9EDF2; --ash-dark:#D8DEE7; --white:#fff; --surface:#FFFFFF;
+  --ink:#1A2433; --ink-mid:#3A475A; --ink-light:#5E6B7E; --gray-text:#76839A;
+  --teal:#1F4E79; --teal-fill:#1F4E79; --teal-mid:#163A5B; --teal-light:#E7EEF6;
+  --nav-bg:#12304D; --nav-ink:#fff;
+  --green:#1E7A4C; --green-bg:#E9F5EE; --green-border:#9BCFB3;
+  --amber:#8F5A00; --amber-bg:#FFF3DA; --amber-border:#E8C985;
+  --red:#B3261E; --red-bg:#FCECEA; --red-border:#EDADA8;
+  --border:#D5DBE4; --border-dark:#B9C3D1;
+  --shadow-sm:0 1px 2px rgba(18,48,77,.06); --shadow-md:0 4px 14px rgba(18,48,77,.10);
+  --s-verified:#2E9E6B; --s-uncertain:#E0A030; --s-not-found:#D2483B; --s-unchecked:#8A93A3; --s-checking:#D8DEE7;
 }
 :root[data-theme="dark"] {
-  --ash:#0F1115; --ash-mid:#171A21; --ash-dark:#242833; --surface:#161920;
-  --ink:#EEF0F4; --ink-mid:#C7CCD6; --ink-light:#98A0AE; --gray-text:#8B93A1;
-  --teal:#8DA2FF; --teal-fill:#4A62E8; --teal-mid:#6A80F5; --teal-light:rgba(110,130,255,.12);
-  --green:#5FD3A0; --green-bg:rgba(46,158,107,.12); --green-border:rgba(95,211,160,.3);
-  --amber:#EDB75A; --amber-bg:rgba(217,150,43,.12); --amber-border:rgba(237,183,90,.3);
-  --red:#F28B82; --red-bg:rgba(210,72,59,.13); --red-border:rgba(242,139,130,.35);
-  --border:#272B35; --border-dark:#383D4A;
+  --ash:#0D1520; --ash-mid:#142030; --ash-dark:#1F2E42; --surface:#142030;
+  --ink:#E8EDF4; --ink-mid:#C3CCD9; --ink-light:#93A0B3; --gray-text:#8592A6;
+  --teal:#6FA8DC; --teal-fill:#2E75B6; --teal-mid:#4A8FCB; --teal-light:rgba(111,168,220,.12);
+  --nav-bg:#0A1119; --nav-ink:#E8EDF4;
+  --green:#5FD3A0; --green-bg:rgba(46,158,107,.13); --green-border:rgba(95,211,160,.3);
+  --amber:#EDB75A; --amber-bg:rgba(217,150,43,.13); --amber-border:rgba(237,183,90,.3);
+  --red:#F28B82; --red-bg:rgba(210,72,59,.14); --red-border:rgba(242,139,130,.35);
+  --border:#24344A; --border-dark:#33475F;
   --shadow-sm:none; --shadow-md:0 8px 24px rgba(0,0,0,.35);
-  --s-verified:#4CC38A; --s-uncertain:#E5A640; --s-not-found:#E5604F; --s-unchecked:#8B93A1; --s-checking:#2A2F3B;
+  --s-verified:#4CC38A; --s-uncertain:#E5A640; --s-not-found:#E5604F; --s-unchecked:#8592A6; --s-checking:#2A3A50;
 }
-body { background:var(--ash); letter-spacing:-.003em; }
-nav { background:var(--surface); border-bottom:1px solid var(--border); box-shadow:none; }
-.logo { font-weight:700; letter-spacing:-.02em; display:flex; align-items:center; gap:.5rem; }
-.logo em { color:var(--teal); font-style:normal; }
-.logo-mark { width:18px; height:18px; border-radius:5px; background:var(--teal-fill); position:relative; }
-.logo-mark::after { content:''; position:absolute; inset:5px; border-radius:2px; background:var(--surface); }
-.nav-tagline { font-family:'JetBrains Mono',monospace; font-size:.66rem; letter-spacing:.12em; }
-.api-pill { background:transparent; border:1px solid var(--border); color:var(--ink-light); }
-.theme-btn { background:transparent; border:1px solid var(--border); color:var(--ink); }
-.theme-btn:hover { border-color:var(--border-dark); }
+html { -webkit-text-size-adjust:100%; }
+body { font-family:var(--font); background:var(--ash); font-size:17px; line-height:1.5; letter-spacing:0; }
+button, input, select, textarea { font-family:var(--font); }
+h1,h2,h3 { letter-spacing:-.01em; }
 
-.hero { background:transparent; border:none; padding:4rem 1.5rem 2.4rem; }
-.hero-eyebrow { font-family:'JetBrains Mono',monospace; font-weight:500; letter-spacing:.14em; color:var(--ink-light); margin-bottom:1.4rem; }
-.hero h1 { font-weight:700; letter-spacing:-.04em; line-height:1.05; font-size:clamp(2.5rem,5.6vw,4.2rem); max-width:800px; color:var(--ink); }
-.hero h1 em { font-style:normal; color:var(--teal); }
-.hero p { color:var(--ink-light); font-size:1.08rem; max-width:580px; }
-.btn-example { background:var(--teal-fill); color:#fff; border-radius:10px; padding:.8rem 1.8rem; box-shadow:none; transition:background .15s; }
+nav { background:var(--nav-bg); border-bottom:none; box-shadow:none; flex-wrap:nowrap; gap:.75rem; }
+.logo { color:var(--nav-ink); font-weight:700; font-size:1.45rem; letter-spacing:-.01em; display:flex; align-items:center; gap:.55rem; white-space:nowrap; flex-shrink:0; }
+.logo em { color:#8DC0EE; font-style:normal; }
+.logo-mark { width:20px; height:20px; border-radius:3px; background:#8DC0EE; position:relative; }
+.logo-mark::after { content:''; position:absolute; left:5px; top:3px; width:6px; height:11px; border-right:3px solid var(--nav-bg); border-bottom:3px solid var(--nav-bg); transform:rotate(40deg); }
+.nav-tagline, .api-pill { white-space:nowrap; color:#B9C9DC; }
+.nav-tagline { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; }
+.api-pill { background:transparent; border:1px solid rgba(255,255,255,.22); border-radius:3px; font-size:.72rem; }
+.theme-btn { background:transparent; border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:4px; }
+.theme-btn:hover { background:rgba(255,255,255,.1); }
+
+.hero { background:var(--surface); border-bottom:1px solid var(--border); padding:3.2rem 0 3rem; text-align:left; }
+.hero-grid { max-width:min(1240px,94vw); margin:0 auto; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:3rem; align-items:center; padding:0 1.5rem; box-sizing:border-box; }
+.hero-eyebrow { display:flex; align-items:center; gap:.6rem; font-weight:700; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin:0 0 1.1rem; background:none; border:none; padding:0; }
+.hero-eyebrow::before { content:''; width:28px; height:3px; background:var(--teal-fill); }
+.hero h1 { font-size:clamp(2.4rem,4.6vw,3.7rem); line-height:1.06; font-weight:700; letter-spacing:-.02em; color:var(--ink); margin:0 0 1.1rem; max-width:none; text-align:left; }
+.hero h1 em { font-style:normal; color:inherit; background:none; box-shadow:inset 0 -.32em 0 var(--teal-light); border-bottom:3px solid var(--teal-fill); animation:none; -webkit-text-fill-color:currentColor; }
+.hero p { color:var(--ink-light); font-size:1.18rem; max-width:34em; margin:0 0 1.6rem; text-align:left; }
+.hero-actions { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
+.btn-example { background:var(--teal-fill); color:#fff; border:none; border-radius:4px; padding:.8rem 1.7rem; font-size:1.05rem; font-weight:700; box-shadow:none; }
 .btn-example:hover { background:var(--teal-mid); }
-.btn-example:disabled { background:var(--border-dark); }
-.example-hint { font-family:'JetBrains Mono',monospace; font-size:.7rem; }
+.example-hint { font-size:.9rem; color:var(--gray-text); margin:0; }
 
-.tab-row { background:var(--surface); border:1px solid var(--border); border-radius:12px 12px 0 0; overflow:hidden; }
-.tab-btn { background:transparent; color:var(--ink-light); border-color:var(--border); font-weight:500; }
-.tab-btn i { font:500 .62rem 'JetBrains Mono',monospace; font-style:normal; opacity:.5; margin-right:.5rem; letter-spacing:.08em; }
-.tab-btn:hover:not(.active) { background:var(--ash-mid); color:var(--ink); }
-.tab-btn.active { background:var(--teal-fill); color:#fff; }
-.input-panel { background:var(--surface); border:1px solid var(--border); border-top:none; border-radius:0 0 12px 12px; box-shadow:var(--shadow-sm); }
-.upload-zone { background:var(--ash); border:1.5px dashed var(--border-dark); border-radius:10px; }
-.upload-zone:hover,.upload-zone.dragging { border-color:var(--teal); background:var(--teal-light); }
-.upload-icon { width:44px; height:44px; margin:0 auto .9rem; border-radius:12px; background:var(--teal-light); border:1px solid var(--border); position:relative; font-size:0; }
-.upload-icon::before { content:''; position:absolute; left:50%; top:calc(50% - 2px); width:10px; height:10px; border-left:2px solid var(--teal); border-top:2px solid var(--teal); transform:translate(-50%,-50%) rotate(45deg); }
-.upload-icon::after { content:''; position:absolute; left:50%; top:50%; width:2px; height:18px; margin:-9px 0 0 -1px; background:var(--teal); border-radius:2px; }
-.upload-zone h3 { font-weight:600; letter-spacing:-.02em; font-size:1.15rem; }
-textarea { background:var(--ash) !important; border:1px solid var(--border) !important; color:var(--ink) !important; border-radius:10px !important; font-family:'JetBrains Mono',monospace; }
-textarea:focus { outline:none; border-color:var(--teal) !important; box-shadow:0 0 0 3px var(--teal-light); }
-.notice { background:var(--teal-light); border:1px solid var(--border); color:var(--ink-mid); border-radius:10px; }
-.btn-verify { background:var(--teal-fill); border-radius:10px; padding:.9rem 2rem; box-shadow:none; }
+.hero-demo { background:var(--ash); border:1px solid var(--border-dark); border-radius:6px; box-shadow:var(--shadow-md); overflow:hidden; }
+.demo-head { display:flex; justify-content:space-between; padding:.6rem 1rem; background:var(--nav-bg); color:#fff; font-weight:700; font-size:.88rem; }
+.demo-head span:last-child { font-weight:400; color:#B9C9DC; }
+.demo-row { display:grid; grid-template-columns:7.2rem 1fr; gap:.8rem; padding:.75rem 1rem; border-top:1px solid var(--border); background:var(--surface); border-left:4px solid var(--s-unchecked); font-size:.95rem; line-height:1.35; }
+.demo-row b { font-size:.8rem; letter-spacing:.04em; text-transform:uppercase; padding-top:.1rem; }
+.demo-row i { display:block; color:var(--gray-text); font-style:normal; font-size:.85rem; margin-top:.15rem; }
+.demo-row.ok { border-left-color:var(--s-verified); } .demo-row.ok b { color:var(--green); }
+.demo-row.warn { border-left-color:var(--s-uncertain); } .demo-row.warn b { color:var(--amber); }
+.demo-row.bad { border-left-color:var(--s-not-found); } .demo-row.bad b { color:var(--red); }
+.demo-foot { padding:.55rem 1rem; font-size:.78rem; color:var(--gray-text); border-top:1px solid var(--border); background:var(--ash); }
+
+.main-wrap { max-width:min(1240px,94vw); }
+.tab-row { background:transparent; border:none; border-bottom:2px solid var(--border); border-radius:0; display:flex; gap:.25rem; overflow-x:auto; }
+.tab-btn { background:transparent; color:var(--ink-light); border:none; border-bottom:3px solid transparent; margin-bottom:-2px; border-radius:0; font-weight:700; font-size:1rem; padding:.85rem 1.3rem; flex:0 0 auto; }
+.tab-btn i { display:none; }
+.tab-btn:hover:not(.active) { background:var(--teal-light); color:var(--ink); }
+.tab-btn.active { background:transparent; color:var(--teal); border-bottom-color:var(--teal-fill); }
+.input-panel { background:var(--surface); border:1px solid var(--border); border-top:none; border-radius:0 0 6px 6px; box-shadow:var(--shadow-sm); }
+.upload-zone { background:var(--ash); border:2px dashed var(--border-dark); border-radius:6px; }
+.upload-zone:hover,.upload-zone.dragging { border-color:var(--teal-fill); background:var(--teal-light); }
+.upload-icon { width:46px; height:46px; margin:0 auto .9rem; border-radius:6px; background:var(--teal-light); border:1px solid var(--border-dark); position:relative; font-size:0; }
+.upload-icon::before { content:''; position:absolute; left:50%; top:13px; width:11px; height:11px; border-left:3px solid var(--teal); border-top:3px solid var(--teal); transform:translateX(-50%) rotate(45deg); }
+.upload-icon::after { content:''; position:absolute; left:50%; top:15px; width:3px; height:18px; margin-left:-1.5px; background:var(--teal); }
+.upload-zone h3 { font-size:1.25rem; font-weight:700; }
+textarea { background:var(--surface) !important; border:1px solid var(--border-dark) !important; color:var(--ink) !important; border-radius:4px !important; font-size:1rem; }
+textarea:focus { outline:none; border-color:var(--teal-fill) !important; box-shadow:0 0 0 3px var(--teal-light); }
+.notice { background:var(--teal-light); border:1px solid var(--border); border-left:4px solid var(--teal-fill); border-radius:4px; color:var(--ink-mid); }
+.btn-verify { background:var(--teal-fill); color:#fff; border:none; border-radius:4px; font-size:1.05rem; font-weight:700; padding:.9rem 2rem; box-shadow:none; }
 .btn-verify:hover { background:var(--teal-mid); }
 .btn-verify:disabled { background:var(--ash-dark); color:var(--gray-text); }
-.progress-track { background:var(--ash-dark); border-radius:99px; height:6px; }
-.progress-fill { background:var(--teal-fill); border-radius:99px; }
+.progress-track { background:var(--ash-dark); border-radius:2px; height:6px; }
+.progress-fill { background:var(--teal-fill); border-radius:2px; }
 
-.overview { background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow-sm); }
-.ring-hole span { font-weight:700; letter-spacing:-.04em; }
-.ref-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:none; }
+.overview { background:var(--surface); border:1px solid var(--border); border-radius:6px; box-shadow:var(--shadow-sm); }
+.ref-card { background:var(--surface); border:1px solid var(--border); border-radius:6px; box-shadow:none; }
 .ref-card:hover { border-color:var(--border-dark); box-shadow:var(--shadow-md); }
-.ref-card::before { width:3px; }
-.sq { border-radius:6px; }
-h1,h2,h3 { letter-spacing:-.025em; }
-/* DEVICE FIT */
-html { -webkit-text-size-adjust:100%; }
-nav { flex-wrap:nowrap; gap:.75rem; }
-.logo { white-space:nowrap; flex-shrink:0; }
-.nav-tagline, .api-pill { white-space:nowrap; }
+.ref-card::before { width:4px; }
+.sq { border-radius:2px; }
+
+@media (max-width:900px){
+  .hero { padding:2rem 0; }
+  .hero-grid { grid-template-columns:1fr; gap:1.8rem; }
+  .demo-row { grid-template-columns:1fr; gap:.15rem; }
+}
 @media (max-width:1100px){ .nav-tagline{display:none} }
 @media (max-width:860px){ .api-pill{display:none} nav{padding-left:1rem;padding-right:1rem} }
-@media (pointer:coarse){
-  button, .tab-btn, select, .theme-btn, .btn-verify, .btn-example { min-height:44px; }
-  .api-pill { min-height:0; }
-}
-@media (min-width:1800px){ .main-wrap{max-width:1360px} html{font-size:17px} }
+@media (pointer:coarse){ button, .tab-btn, select, .theme-btn, .btn-verify, .btn-example { min-height:44px; } }
+@media (min-width:1800px){ .main-wrap, .hero-grid { max-width:1360px } html{font-size:17px} }
+.ai-bar { margin-top:.9rem; }
+.ai-bar:empty { display:none; }
+.ai-line { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .9rem; padding:.7rem .9rem; border:1px solid var(--border); border-left:4px solid var(--teal-fill); background:var(--teal-light); border-radius:4px; font-size:.95rem; color:var(--ink-mid); }
+.ai-line b { color:var(--ink); } .ai-line span { flex:1 1 18rem; } .ai-err { color:var(--red); }
+.ai-bar .progress-track { margin-top:.4rem; }
+.ai-row { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 0; }
+.ai-note { margin:.6rem 0 0; padding:.6rem .8rem; border:1px solid var(--border); border-left:4px solid var(--teal-fill); border-radius:4px; background:var(--ash); font-size:.95rem; }
+.ai-note .fine { display:block; margin-top:.25rem; }
 </style>
 <script>
 (function () {
   let t = null;
   try { t = localStorage.getItem('refcheck-theme'); } catch {}
-  if (!t) t = 'dark';
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.dataset.theme = t;
 })();
 </script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0F1115">
+<meta name="theme-color" content="#12304D">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
@@ -822,11 +848,25 @@ nav { flex-wrap:nowrap; gap:.75rem; }
 </nav>
 
 <div class="hero">
-  <div class="hero-eyebrow">Free · No account · Open source</div>
-  <h1>Does your citation <em>actually</em> exist?</h1>
-  <p>Check PDFs, BibTeX files or pasted references against open scholarly databases, and see exactly which details match.</p>
-  <button class="btn-example" onclick="runExample()">Try an example</button>
-  <div class="example-hint">Seven references: real, altered, invented and retracted</div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">Free · No account · Open source</div>
+      <h1>Does your citation <em>actually</em> exist?</h1>
+      <p>Check PDFs, BibTeX files, pasted references and web links against open scholarly databases, and see exactly which details match.</p>
+      <div class="hero-actions">
+        <button class="btn-example" onclick="runExample()">Try an example</button>
+        <span class="example-hint">Seven references: real, altered, invented and retracted</span>
+      </div>
+    </div>
+    <div class="hero-demo" aria-hidden="true">
+      <div class="demo-head"><span>Sample report</span><span>3 of 4 verified</span></div>
+      <div class="demo-row ok"><b>Verified</b><span>Vaswani, Shazeer, Parmar et al. Attention is all you need. NeurIPS, 2017.</span></div>
+      <div class="demo-row warn"><b>Needs review</b><span>Lee, K. Fast handover prediction for satellite networks. IEEE Trans. Commun., 2016. <i>Year differs: record says 2015</i></span></div>
+      <div class="demo-row bad"><b>Not found</b><span>Smith, J. A unified theory of everything citations. J. Imaginary Res., 2021.</span></div>
+      <div class="demo-row ok"><b>Verified</b><span>Reporter, A. Vaccine rollout reaches millions. Example News, 2021. <i>Web link</i></span></div>
+      <div class="demo-foot">CrossRef · OpenAlex · Semantic Scholar · DBLP · DataCite · Internet Archive</div>
+    </div>
+  </div>
 </div>
 
 <div class="main-wrap">
@@ -915,6 +955,7 @@ RefCheck will retrieve that paper's own reference list via CrossRef and verify e
       <div class="legend" id="legend"></div>
       <div class="alert-line" id="retractedLine" hidden></div>
       <div class="insights" id="insights"></div>
+      <div class="ai-bar" id="aiBar"></div>
       <div class="ref-map" id="refMap"></div>
       <div class="overview-note">Select a square to jump to that reference. The percentage leaves out references that couldn't be checked.</div>
       <button class="btn-ghost" id="btnView" onclick="showPdfView()" hidden>View in PDF</button>
@@ -2044,6 +2085,7 @@ function retryUnchecked() {
 }
 
 function updateOverview() {
+  setTimeout(renderAIBar, 0);
   const c = { verified: 0, uncertain: 0, 'not-found': 0, unchecked: 0, checking: 0 };
   allResults.forEach(r => c[r.result.status]++);
   const total = allResults.length, judged = total - c.unchecked - c.checking;
@@ -2114,7 +2156,7 @@ function downloadCard() {
   const cv = document.createElement('canvas');
   cv.width = 1200; cv.height = 500 + rows * 38;
   const g = cv.getContext('2d');
-  const text = (t, x, y, size, color = '#1A1814', weight = 500) => { g.fillStyle = color; g.font = `${weight} ${size}px Inter, system-ui, sans-serif`; g.fillText(t, x, y); };
+  const text = (t, x, y, size, color = '#1A1814', weight = 500) => { g.fillStyle = color; g.font = `${weight} ${size}px Calibri, Carlito, Segoe UI, sans-serif`; g.fillText(t, x, y); };
   g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, cv.width, cv.height);
   text('RefCheck report card', 80, 90, 44, '#1B6B61', 600);
   text(new Date().toISOString().slice(0, 10), 80, 128, 22, '#706C63');
@@ -2616,7 +2658,104 @@ function extrasHTML(i) {
       <button class="btn-ghost" onclick="copyPrompt(${i}, this)">Copy prompt for an AI assistant</button>
       <div class="fine">RefCheck does not judge the claim. Pasting the prompt elsewhere shares those sentences with that service.</div></details>`);
   }
+  parts.push(aiRowHTML(i));
   return parts.join('');
+}
+
+/* ══ ON-DEVICE AI (see ai.js): helps read and explain, never decides a verdict ══ */
+const aiState = { busy: false, pct: 0, note: '' };
+const aiCanReread = i => { const it = allResults[i]; return it && ['not-found', 'uncertain', 'unchecked'].includes(it.result.status) && !it.aiTried && !it.result.meta?.webBare; };
+const aiCanExplain = i => { const it = allResults[i]; return it && it.result.record && it.result.status !== 'checking' && it.result.status !== 'verified'; };
+
+function aiRowHTML(i) {
+  const it = allResults[i];
+  if (!window.RefAI || !RefAI.supported() || !it) return '';
+  const btns = [];
+  if (aiCanReread(i)) btns.push(`<button class="btn-ghost" onclick="aiReread(${i})"${aiState.busy ? ' disabled' : ''}>Re-read with AI</button>`);
+  if (aiCanExplain(i)) btns.push(`<button class="btn-ghost" onclick="aiExplain(${i})"${aiState.busy ? ' disabled' : ''}>Explain with AI</button>`);
+  const notes = [it.aiRead && `<div class="ai-note"><b>AI re-read:</b> ${esc(it.aiRead)}</div>`, it.aiExplain && `<div class="ai-note"><b>AI note:</b> ${esc(it.aiExplain)}<span class="fine">Written on your device by a small model. Check it against the record above.</span></div>`].filter(Boolean).join('');
+  return btns.length || notes ? `<div class="ai-row">${btns.join('')}</div>${notes}` : '';
+}
+
+function renderAIBar() {
+  const bar = document.getElementById('aiBar');
+  if (!bar) return;
+  if (!window.RefAI || !RefAI.supported()) { bar.innerHTML = ''; return; }
+  const n = allResults.filter((_, i) => aiCanReread(i)).length;
+  const gpu = RefAI.device() === 'webgpu';
+  if (aiState.busy) {
+    bar.innerHTML = `<div class="ai-line"><b>On-device AI</b><span>${esc(aiState.note || 'Working…')}</span></div><div class="progress-track"><div class="progress-fill" style="width:${aiState.pct}%"></div></div>`;
+  } else if (RefAI.ready()) {
+    bar.innerHTML = `<div class="ai-line"><b>On-device AI is on</b><span>${n ? `${n} unresolved ${n === 1 ? 'reference' : 'references'} can be re-read` : 'Nothing to re-read'}.</span>${n ? '<button class="btn-ghost" onclick="aiRereadAll()">Re-read unresolved with AI</button>' : ''}</div>`;
+  } else {
+    bar.innerHTML = `<div class="ai-line"><b>On-device AI</b><span>${RefAI.enabledBefore() ? 'Uses the model saved in this browser.' : `One-time download, ${RefAI.sizeLabel()}. It then runs ${gpu ? 'on your graphics chip' : 'on your processor, so it is slower'} and nothing leaves your computer.`}</span><button class="btn-ghost" onclick="aiEnable()">${RefAI.enabledBefore() ? 'Turn on' : 'Enable'}</button></div>`;
+  }
+}
+
+async function aiEnable() {
+  if (aiState.busy) return true;
+  if (RefAI.ready()) return true;
+  aiState.busy = true; aiState.pct = 0; aiState.note = 'Downloading the model…';
+  renderAIBar();
+  try {
+    await RefAI.load(p => { aiState.pct = p.pct; aiState.note = `Downloading the model… ${p.pct}% (${(p.loaded / 1e6).toFixed(0)} of ${(p.total / 1e6).toFixed(0)} MB)`; renderAIBar(); });
+    aiState.busy = false; renderAIBar(); return true;
+  } catch (e) {
+    aiState.busy = false;
+    document.getElementById('aiBar').innerHTML = `<div class="ai-line"><b>On-device AI</b><span class="ai-err">Could not load the model: ${esc(e.message || e)}. Check your connection and try again.</span><button class="btn-ghost" onclick="aiEnable()">Try again</button></div>`;
+    return false;
+  }
+}
+
+async function aiRereadOne(i) {
+  const it = allResults[i];
+  it.aiTried = true;
+  const got = await RefAI.parse(it.ref.raw);
+  if (!got) { it.aiRead = 'The model could not find a trustworthy title in this reference, so nothing was changed.'; return false; }
+  it.aiRead = `Title read as “${got.title}”${got.year ? `, year ${got.year}` : ''}. Checked again against the databases.`;
+  it.ref = { ...it.ref, title: got.title, year: got.year || it.ref.year };
+  return true;
+}
+
+async function aiReread(i) {
+  if (running || aiState.busy || !(await aiEnable())) return;
+  aiState.busy = true; aiState.pct = 100; aiState.note = 'Reading the reference…'; renderAIBar();
+  let changed = false;
+  try { changed = await aiRereadOne(i); } catch (e) { allResults[i].aiRead = 'The model failed: ' + (e.message || e); }
+  aiState.busy = false;
+  if (changed) await checkItems([i]); else { document.getElementById('rcard-' + i).outerHTML = renderCard(allResults[i].ref, allResults[i].result, i); renderAIBar(); }
+}
+
+async function aiRereadAll() {
+  if (running || aiState.busy || !(await aiEnable())) return;
+  const idx = allResults.map((_, i) => i).filter(aiCanReread);
+  aiState.busy = true; aiState.pct = 0; renderAIBar();
+  const redo = [];
+  for (const [k, i] of idx.entries()) {
+    aiState.note = `Reading reference ${k + 1} of ${idx.length}…`; aiState.pct = Math.round(k / idx.length * 100); renderAIBar();
+    try { if (await aiRereadOne(i)) redo.push(i); } catch (e) { allResults[i].aiRead = 'The model failed: ' + (e.message || e); }
+  }
+  aiState.busy = false; renderAIBar();
+  if (redo.length) await checkItems(redo);
+  allResults.forEach((_, i) => { document.getElementById('rcard-' + i).outerHTML = renderCard(allResults[i].ref, allResults[i].result, i); });
+}
+
+function aiFacts(i) {
+  const { ref, result: r } = allResults[i], rec = r.record;
+  const rows = detailRows(r).map(x => `- ${x[0]}: reference says "${x[1] || 'nothing'}", record says "${x[2]}" (${x[3][1].replace(/^[^A-Za-z]+/, '')})`);
+  const yr = r.year && r.meta?.year && r.year !== r.meta.year ? `- Year: reference says ${r.meta.year}, record says ${r.year}` : '';
+  const tt = r.checks && r.checks.title < 0.97 ? `- Title: reference says "${r.meta.title}", record says "${rec.title}"` : '';
+  return `Reference as written: ${ref.raw.replace(/\s+/g, ' ').slice(0, 400)}\nDatabase record: "${rec.title}", ${rec.people.slice(0, 5).map(nameText).join(', ')}${rec.people.length > 5 ? ' et al.' : ''}, ${r.year || 'year unknown'}${rec.venue ? ', ' + rec.venue : ''}${rec.volume ? ', vol. ' + rec.volume : ''}${rec.pages ? ', pp. ' + rec.pages : ''}\nComparison:\n${[tt, yr, ...rows].filter(Boolean).join('\n') || '- No field differs.'}\nProblem reported by RefCheck: ${r.reason || 'none'}`;
+}
+
+async function aiExplain(i) {
+  if (aiState.busy || !(await aiEnable())) return;
+  aiState.busy = true; aiState.pct = 100; aiState.note = 'Writing the explanation…'; renderAIBar();
+  try { allResults[i].aiExplain = (await RefAI.explain(aiFacts(i))) || 'The model returned nothing. Try again.'; }
+  catch (e) { allResults[i].aiExplain = 'The model failed: ' + (e.message || e); }
+  aiState.busy = false;
+  document.getElementById('rcard-' + i).outerHTML = renderCard(allResults[i].ref, allResults[i].result, i);
+  renderAIBar();
 }
 
 /* ══ OVERVIEW: duplicates, citations, files ══ */
@@ -2793,6 +2932,7 @@ async function startBibVerification() {
   await runVerification(refs, info);
 }
 </script>
+<script src="ai.js" defer></script>
 <script src="insights.js"></script>
 </body>
 </html>
